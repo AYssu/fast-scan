@@ -83,6 +83,53 @@ class PackageReleaseTests(unittest.TestCase):
     def save(self):
         (self.root / 'releases/current.json').write_text(json.dumps(self.manifest, ensure_ascii=False), encoding='utf-8')
 
+    def add_sgg(self, name='ssg/Sea-GameGuardian-v0.1.6.apk'):
+        data = b'SGG with updated core fixture'
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        self.manifest['sgg_apk'] = name
+        self.manifest['directories'].append('ssg/')
+        self.manifest['files'].append({'source': name, 'archive_path': name,
+            'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+        return name, data
+
+    def test_sgg_and_pointer_test_are_both_included_when_declared(self):
+        name, data = self.add_sgg()
+        test_name = '测试软件/Pointer-Chain-Test-1.9.apk'
+        path = self.root / test_name
+        path.parent.mkdir()
+        path.write_bytes(b'pointer test')
+        self.manifest['test_apk'] = test_name
+        self.manifest['files'].append({'source': test_name, 'archive_path': test_name,
+            'size': path.stat().st_size, 'sha256': release.sha256(path)})
+        self.save()
+        release.package(self.root, 'v3.0.2', self.output)
+        with zipfile.ZipFile(self.output / 'FastScan-Next-V3.0.2.zip') as archive:
+            self.assertEqual(archive.read(name), data)
+            self.assertEqual(archive.read(test_name), b'pointer test')
+        self.assertEqual((self.output / Path(name).name).read_bytes(), data)
+        self.assertIn('  ' + Path(name).name + '\n', (self.output / 'SHA256SUMS').read_text())
+        self.assertIn(Path(name).name, (self.output / 'RELEASE_NOTES.md').read_text())
+
+    def test_sgg_must_be_declared_and_match_manifest_hash(self):
+        name, _ = self.add_sgg()
+        self.manifest.pop('sgg_apk')
+        self.rejected('Exactly the current APK')
+        self.manifest['sgg_apk'] = name
+        (self.root / name).write_bytes(b'other SGG')
+        self.rejected('Size mismatch|SHA-256 mismatch')
+
+    def test_rejects_sgg_outside_its_delivery_directory_or_non_apk(self):
+        for name in ('SGG.apk', 'ssg/nested/SGG.apk', 'ssg/README.md', '../SGG.apk', 'ssg/Sea GG.apk'):
+            with self.subTest(name=name):
+                self.manifest['sgg_apk'] = name
+                self.rejected('SGG APK|Unsafe path')
+
+    def test_rejects_declared_but_missing_sgg(self):
+        self.manifest['sgg_apk'] = 'ssg/SGG.apk'
+        self.rejected('Exactly the current APK')
+
     def rejected(self, text):
         self.save()
         with self.assertRaisesRegex(release.ReleaseError, text):
@@ -338,6 +385,22 @@ class PackageReleaseTests(unittest.TestCase):
         for header in ('libfs.h', 'libfs.hpp'):
             self.assertTrue((template / 'include' / header).is_file())
         self.assertIn('LOCAL_STATIC_LIBRARIES := fs', (template / 'jni/Android.mk').read_text())
+
+    def test_repository_sgg_contains_the_same_core_as_fastscan(self):
+        current = release.validate(ROOT, 'v' + json.loads((ROOT / 'releases/current.json').read_text())['version'])
+        if not current.get('sgg_apk'):
+            self.skipTest('Historical distribution without SGG')
+        self.assertEqual({p.name for p in (ROOT / 'ssg').glob('*.apk')}, {Path(current['sgg_apk']).name})
+        main = next(e for e in current['files'] if e['archive_path'] == current['apk'])
+        sgg = next(e for e in current['files'] if e['archive_path'] == current['sgg_apk'])
+        with zipfile.ZipFile(ROOT / main['source']) as fastscan, zipfile.ZipFile(ROOT / sgg['source']) as companion:
+            for abi in ('arm64-v8a', 'x86_64'):
+                checksums = []
+                for name in ('scan', 'assets.dat', 'app-tool'):
+                    data = companion.read(f'sgg-core/{abi}/{name}')
+                    self.assertEqual(data, fastscan.read(f'assets/{abi}/{name}'))
+                    checksums.append(hashlib.sha256(data).hexdigest() + '  ' + name + '\n')
+                self.assertEqual(companion.read(f'sgg-core/{abi}/SHA256SUMS').decode(), ''.join(checksums))
 
     def test_repository_v3_documentation_is_consistent(self):
         current = json.loads((ROOT / 'releases/current.json').read_text(encoding='utf-8'))

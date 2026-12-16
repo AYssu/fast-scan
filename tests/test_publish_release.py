@@ -67,3 +67,29 @@ class PublishReleaseTests(unittest.TestCase):
             self.assertEqual(['gh', 'release', 'create', 'v3.0.3'], command[:4])
             self.assertIn('--verify-tag', command)
             self.assertNotIn('--clobber', command)
+
+    def test_declared_sgg_is_published_as_a_separate_verified_asset(self):
+        directory = Path(self.temporary.name)
+        for name in ['FastScan-Next-V3.0.10.zip', 'FastScan-V3.0.10.apk', 'FastScan-Next-Manual.md', 'RELEASE_NOTES.md']:
+            (directory / name).write_bytes(b'fixture')
+        name = 'Sea-GameGuardian-v0.1.6.apk'
+        (directory / name).write_bytes(b'SGG fixture')
+        digest = hashlib.sha256(b'SGG fixture').hexdigest()
+        (directory / 'SHA256SUMS').write_text(digest + '  ' + name + '\n')
+        with patch.object(publisher.subprocess, 'run', side_effect=[
+            subprocess.CompletedProcess([], 1, '', 'HTTP 404'), subprocess.CompletedProcess([], 0),
+        ]) as run:
+            publisher.publish('v3.0.10', directory, [name])
+            self.assertIn(str(directory / name), run.call_args.args[0])
+        (directory / name).write_bytes(b'changed SGG')
+        with patch.object(publisher.subprocess, 'run') as run:
+            with self.assertRaisesRegex(RuntimeError, 'checksum differs'):
+                publisher.publish('v3.0.10', directory, [name])
+            run.assert_not_called()
+
+    def test_unsafe_or_duplicate_companion_names_are_rejected_before_network(self):
+        for names in [['../SGG.apk'], ['Sea GG.apk'], ['SGG.apk', 'SGG.apk'], ['FastScan-V3.0.10.apk']]:
+            with self.subTest(names=names), patch.object(publisher.subprocess, 'run') as run:
+                with self.assertRaisesRegex(RuntimeError, 'companion APK'):
+                    publisher.publish('v3.0.10', Path(self.temporary.name), names)
+                run.assert_not_called()

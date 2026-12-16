@@ -88,8 +88,13 @@ def validate(root: Path, tag: str) -> dict:
     expected_apks = {manifest['apk'].casefold()}
     if manifest.get('test_apk'):
         expected_apks.add(str(safe_relative(manifest['test_apk'])).casefold())
+    if manifest.get('sgg_apk'):
+        sgg_apk = safe_relative(manifest['sgg_apk'])
+        if sgg_apk.parent != PurePosixPath('ssg') or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*\.apk', sgg_apk.name):
+            raise ReleaseError('SGG APK must be an APK directly inside ssg/')
+        expected_apks.add(str(sgg_apk).casefold())
     if {name for name in names if name.endswith('.apk')} != expected_apks:
-        raise ReleaseError('Exactly the current APK must be included')
+        raise ReleaseError('Exactly the current APK and declared companion APKs must be included')
     if manifest['manual'].casefold() not in names:
         raise ReleaseError('The current manual must be included')
     directories = set()
@@ -114,13 +119,16 @@ def validate(root: Path, tag: str) -> dict:
 
 def release_notes(root: Path, manifest: dict) -> str:
     version = manifest['version']
+    companion = ''
+    if manifest.get('sgg_apk'):
+        companion = f"- **{PurePosixPath(manifest['sgg_apk']).name}**：独立 SGG 安装包，内置本次更新的扫描核心；完整包内位于 `ssg/`。\n"
     return f'''# FastScan Next {version}
 
 ## 下载
 
-- **FastScan-Next-V{version}.zip**：完整包，包含 APK、离线手册、配套驱动、动态基址模板及 V3 使用注意事项。
+- **FastScan-Next-V{version}.zip**：完整包，包含 FastScan、指针测试工具、离线手册、配套驱动、动态基址模板及 V3 使用注意事项。
 - **{manifest['apk']}**：单独的 Android 安装包。
-- **{manifest['manual_asset']}**：离线使用手册，包含 MCP 连接与权限说明。
+{companion}- **{manifest['manual_asset']}**：离线使用手册，包含 MCP 连接与权限说明。
 - **SHA256SUMS**：上述下载文件的 SHA-256 校验值。
 
 这是正式版发布。GitHub 自动附带的 Source code 压缩包只是本分发仓库的快照，不是应用安装包，也不包含完整 Android/核心源码。
@@ -177,6 +185,12 @@ def package(root: Path, tag: str, output: Path) -> list[Path]:
             shutil.copyfile(source_file(root, entry['source']), stage / asset_name)
             if sha256(stage / asset_name) != entry['sha256']:
                 raise ReleaseError(f'Standalone asset mismatch: {asset_name}')
+        if manifest.get('sgg_apk'):
+            entry = next(e for e in manifest['files'] if e['archive_path'] == manifest['sgg_apk'])
+            asset_name = PurePosixPath(manifest['sgg_apk']).name
+            shutil.copyfile(source_file(root, entry['source']), stage / asset_name)
+            if sha256(stage / asset_name) != entry['sha256']:
+                raise ReleaseError('Standalone SGG APK mismatch')
         assets = sorted(stage.iterdir())
         (stage / 'SHA256SUMS').write_text(''.join(f'{sha256(p)}  {p.name}\n' for p in assets), encoding='utf-8')
         (stage / 'RELEASE_NOTES.md').write_text(release_notes(root, manifest), encoding='utf-8')

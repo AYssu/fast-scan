@@ -1,20 +1,29 @@
 {
-  "version": "3.0.9_1",
-  "release_date": "2026-11-23",
-  "apk": "FastScan-V3.0.9_1.apk",
+  "version": "3.0.10",
+  "release_date": "2026-12-16",
+  "apk": "FastScan-V3.0.10.apk",
   "manual": "FastScan-Next-使用手册.md",
-  "notes": "releases/3.0.9_1.md",
+  "notes": "releases/3.0.10.md",
   "source_archive": {
-    "name": "FastScan-Next-V3.0.9_1.zip",
-    "sha256": "6f58adc08074528e259bd33709d952bdaa0acd08c20bb42a7ce6d682c41e3ddc",
-    "description": "3.0.9_1 已审核修复包输入快照；来源 release/v3.0.9_1/source",
+    "name": "FastScan-Next-V3.0.10.zip",
+    "sha256": "9d863a968c4ff2c879911211bd24a2480d4e93b4cc35e1273dc148ee552018ee",
+    "description": "3.0.10 发布输入快照；含 SGG 0.1.6 同批核心与 KPM 5.0.081131 配套读写库；来源 release/v3.0.10/refresh",
     "modified_files": [
       "FastScan-Next-使用手册.md",
       "更新日志.md",
-      "FastScan-V3.0.9_1.apk",
+      "FastScan-V3.0.10.apk",
       "注意事项.txt"
     ],
-    "added_files": []
+    "added_files": [
+      "ssg/Sea-GameGuardian-v0.1.6.apk",
+      "ssg/README.md",
+      "内核驱动/kpm/FastScan-5.0.081131.kpm",
+      "内核驱动/kpm/libfscan_standard.so",
+      "内核驱动/kpm/libfscan_safe.so",
+      "内核驱动/kpm/libfscan_fast.so",
+      "内核驱动/kpm/README.md",
+      "内核驱动/kpm/支持范围.png"
+    ]
   },
   "directories": [
     "内核驱动/",
@@ -28,32 +37,21 @@
     "动态基址模板/cpp模板/lib/arm64-v8a/",
     "动态基址模板/cpp模板/lib/x86_64/",
     "动态基址模板/lua模板/",
-    "测试软件/"
+    "测试软件/",
+    "ssg/"
   ],
   "files": [
     {
       "source": "FastScan-Next-使用手册.md",
       "archive_path": "FastScan-Next-使用手册.md",
-      "size": 66691,
-      "sha256": "35141276071e5914b69289c21bb4010bad244dc7916d2d4095a4952968eccfac"
+      "size": 69299,
+      "sha256": "91684dad1620710a6dcf2b627c661ca28cbe3bcdbd475fb2f7f033ca26042c34"
     },
     {
-      "source": "releases/3.0.9_1.md",
+      "source": "releases/3.0.10.md",
       "archive_path": "更新日志.md",
-      "size": 762,
-      "sha256": "0536b7872bb9274da79dd5d98fd89d28cab3b8343e7eb1025d7d06c0ed6dfd8d"
-    },
-    {
-      "source": "内核驱动/kpm/fscan-prctl.kpm",
-      "archive_path": "内核驱动/kpm/fscan-prctl.kpm",
-      "size": 11168,
-      "sha256": "65c58e2266ea0c7f755705887b3e446b8d0d69555eb572967480239dd284fe1e"
-    },
-    {
-      "source": "内核驱动/kpm/libkpm.so",
-      "archive_path": "内核驱动/kpm/libkpm.so",
-      "size": 6288,
-      "sha256": "4a12fb44218d5cfcc9f92c86fb6ba8753721d252013ed2b657f55bbbbf3a04f6"
+      "size": 1224,
+      "sha256": "b5dfb62a5a20df6bea2b20fc4798e6aef52f52196245a473a3eaace69c14c9e8"
     },
     {
       "source": "内核驱动/kpm/注意kpm不一定适配全机型",
@@ -146,16 +144,16 @@
       "sha256": "d9ba65e948c31ca70d30aceaa8ba59e25646bd0dbced8feaae8ec0ad23016484"
     },
     {
-      "source": "扫描软件/FastScan-V3.0.9_1.apk",
-      "archive_path": "FastScan-V3.0.9_1.apk",
-      "size": 21963657,
-      "sha256": "f831367ef3c38db9d6c69411e08f4d3990577aee9e4038040bb8377d7776133e"
+      "source": "扫描软件/FastScan-V3.0.10.apk",
+      "archive_path": "FastScan-V3.0.10.apk",
+      "size": 22158973,
+      "sha256": "4030bcb73dca13e46934118f372bb6a511a8409a245b3b9655c42c54db0ee2e8"
     },
     {
       "source": "注意事项.txt",
       "archive_path": "注意事项.txt",
-      "size": 2294,
-      "sha256": "933a392cd52414dd8987d45a265aefcdc0fd0048d4045da19b527856aee551fb"
+      "size": 2799,
+      "sha256": "f68366a6172e68deaedace3713aa0490f53a87ba23eeff37354c3ae3907cda09"
     },
     {
       "source": "测试软件/Pointer-Chain-Test-1.9.apk",
@@ -168,8 +166,57 @@
       "archive_path": "动态基址模板/cpp模板/include/libfs_drivers.hpp",
       "size": 1512,
       "sha256": "b6944e62518fe33c4854d448a3cc01165cfa523de0934fad4f5f68ce7e78124f"
+    },
+    {
+      "source": "ssg/Sea-GameGuardian-v0.1.6.apk",
+      "archive_path": "ssg/Sea-GameGuardian-v0.1.6.apk",
+      "size": 43425005,
+      "sha256": "9ce52d7e40f0514131915bfbdecf4840557edc0e2e429ab00e3bbc4db19eb786"
+    },
+    {
+      "source": "ssg/README.md",
+      "archive_path": "ssg/README.md",
+      "size": 807,
+      "sha256": "359170d1c0adc738f64f1cc24de0ca9a2055669fef98059cf80fb92656ea11fb"
+    },
+    {
+      "source": "内核驱动/kpm/FastScan-5.0.081131.kpm",
+      "archive_path": "内核驱动/kpm/FastScan-5.0.081131.kpm",
+      "size": 343632,
+      "sha256": "a371e957b32189e521e3785283bcfd049e0bb2888a77b764df6a1ed1ea671af3"
+    },
+    {
+      "source": "内核驱动/kpm/libfscan_standard.so",
+      "archive_path": "内核驱动/kpm/libfscan_standard.so",
+      "size": 77528,
+      "sha256": "575416aa2165f9ceb42092e0853d87df95108c997ef3d85948d3742e615568c7"
+    },
+    {
+      "source": "内核驱动/kpm/libfscan_safe.so",
+      "archive_path": "内核驱动/kpm/libfscan_safe.so",
+      "size": 77512,
+      "sha256": "fe433628f5eda08e72cc518c8c020d3eecf8ab362d8cd827c13c0c2218123da0"
+    },
+    {
+      "source": "内核驱动/kpm/libfscan_fast.so",
+      "archive_path": "内核驱动/kpm/libfscan_fast.so",
+      "size": 77512,
+      "sha256": "73f4755fdd706c2763380514f6b7d7973b23b76205f170d2bb5bb68417374672"
+    },
+    {
+      "source": "内核驱动/kpm/README.md",
+      "archive_path": "内核驱动/kpm/README.md",
+      "size": 1423,
+      "sha256": "313b85e74cd05ad6444e10834e6c59597ddc1d9472285087f98605a4b05cff34"
+    },
+    {
+      "source": "内核驱动/kpm/支持范围.png",
+      "archive_path": "内核驱动/kpm/支持范围.png",
+      "size": 683941,
+      "sha256": "87d5d63904a92ca2ae71a692e567ef387832c9b538f9ebd296a5cc5c03d930e3"
     }
   ],
   "manual_asset": "FastScan-Next-Manual.md",
-  "test_apk": "测试软件/Pointer-Chain-Test-1.9.apk"
+  "test_apk": "测试软件/Pointer-Chain-Test-1.9.apk",
+  "sgg_apk": "ssg/Sea-GameGuardian-v0.1.6.apk"
 }

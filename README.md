@@ -28,22 +28,23 @@ FastScan 是面向 Android 的指针链扫描与验证工具。选择目标进�
 
 这个仓库提供安装包、使用文档、指针测试工具及配套模板，不是完整 Android 应用与扫描核心的源码仓库。
 
-> 当前正式版：**3.0.9_1**（修复包，软件内部版本为 3.0.9）。
+> 仓库版本：**3.0.10**，配套 SGG **0.1.6**、KPM **5.0.081131**。正式发布及下载以 Releases 为准。
 
 <br clear="right" />
 
-## 本次修复
+## 本次更新
 
-修复 32 位低地址指针被遗漏的问题，恢复启动后首次进入主页时自动显示公告；保留三天免打扰及铃铛手动查看。
+修复部分云手机无法获取应用进程的问题，减少旧进程残留、同包名多进程选错目标的情况。新增 SGG 独立安装包，内置扫描核心同步更新；完整包更新 KPM v5 及普通、安全、快速三种配套读写库。
 
 ## 下载安装
 
-前往 [Releases](https://github.com/AYssu/fast-scan/releases) 下载。以下是 3.0.9_1 的配套文件安排：
+前往 [Releases](https://github.com/AYssu/fast-scan/releases) 下载已发布版本。以下是 3.0.10 的配套文件安排：
 
 | 文件 | 适合谁 | 包含什么 |
 | --- | --- | --- |
-| **FastScan-Next-V3.0.9_1.zip** | 首次使用，或需要配套工具 | FastScan APK、Pointer Chain Test、离线手册、可选驱动、libfs C++ 与 Lua 模板。 |
-| **FastScan-V3.0.9_1.apk** | 只需要安装或升级应用 | Android 安装包，支持 ARM64 与 x86_64。 |
+| **FastScan-Next-V3.0.10.zip** | 首次使用，或需要配套工具 | FastScan、SGG、Pointer Chain Test、离线手册、可选驱动、libfs C++ 与 Lua 模板。 |
+| **FastScan-V3.0.10.apk** | 只需要安装或升级应用 | Android 安装包，支持 ARM64 与 x86_64。 |
+| **Sea-GameGuardian-v0.1.6.apk** | 使用 SGG 内存工具与内置基址工具 | SGG 独立安装包，包名 `com.sea.tools`；完整包内位于 `ssg/`。 |
 | **FastScan-Next-Manual.md** | 希望离线查阅操作 | 使用流程、参数说明、MCP 连接与常见问题。 |
 | **SHA256SUMS** | 需要核对下载完整性 | 对应发布附件的 SHA-256 校验值。 |
 
@@ -52,6 +53,32 @@ FastScan 是面向 Android 的指针链扫描与验证工具。选择目标进�
 - 最低安装要求为 **Android 7.0 / API 24**，不代表所有厂商系统与读取器均已验证。
 
 GitHub 自动生成的 **Source code** 压缩包是本仓库快照。日常安装请选择发布附件中的 APK 或完整包；驱动按需使用，无需复制进 APK。
+
+## SGG · Sea GameGuardian 0.1.6
+
+[ssg 目录](ssg/)提供 SGG 安装包。SGG 可进行数值搜索、保存、内存查看与调试，并内置 FS 基址扫描、对比、过滤和格式转换工具；账号在 SGG 内单独配置。
+
+本次重新构建 SGG，将 ARM64 与 x86_64 内置扫描核心同步到 FastScan 3.0.10 使用的同一批产物。SGG 版本仍为 0.1.6，原 GG 引擎版本保留 102.0；SGG 和 FastScan 是两个独立应用，可同时安装。
+
+## KPM · FastScan 5.0.081131
+
+[KPM 目录](内核驱动/kpm/)包含正式模块和三种 ARM64 读写库。先通过兼容的 KernelPatch/APatch 环境加载 `FastScan-5.0.081131.kpm`，再在应用的内核读写设置中选择所需 SO。
+
+| 文件 | 用途 |
+| --- | --- |
+| `FastScan-5.0.081131.kpm` | 内核模块，提供读写、进程与模块查询、硬件断点等接口。 |
+| `libfscan_standard.so` | 普通读写，建议先用此库验证。 |
+| `libfscan_safe.so` | 使用独立的 safe 读取接口。 |
+| `libfscan_fast.so` | 使用独立的 fast 读取接口。 |
+
+三个 SO 共用同一 KPM，切换失败不会自动回退；名称不代表速度或隐蔽性保证。KPM 还提供持续断点、可选原生帧指针调用链、虚拟触摸和陀螺仪接口，这些底层能力不代表 FastScan 或 SGG 的每个页面均已接入。调用链不保证完整 Java/JIT 栈。最低 KernelPatch 0.13.3，适配范围以设备实际测试为准；x86_64 模拟器请使用其他兼容读取方式。
+
+<details>
+<summary>查看 KPM 支持范围</summary>
+
+<img src="内核驱动/kpm/支持范围.png" alt="KPM 已记录的内核与设备支持范围" width="100%" />
+
+</details>
 
 ## 界面预览
 
@@ -165,8 +192,9 @@ adb -s DEVICE_SERIAL forward tcp:47653 tcp:37653
 
 ```text
 fast-scan/
-├── 扫描软件/                  FastScan 3.0.9
+├── 扫描软件/                  FastScan 3.0.10
 ├── 测试软件/                  Pointer Chain Test 1.9
+├── ssg/                       Sea GameGuardian 0.1.6
 ├── 动态基址模板/
 │   ├── cpp模板/               libfs.a、头文件与 C++ 示例
 │   └── lua模板/               Lua 链路示例

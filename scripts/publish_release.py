@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -26,14 +27,24 @@ def verify_existing(release, assets, download):
             raise RuntimeError(f'Existing release asset checksum differs: {name}')
 
 
-def publish(tag, directory):
+def publish(tag, directory, companion_apks=()):
     version = tag.removeprefix('v')
     names = [f'FastScan-Next-V{version}.zip', f'FastScan-V{version}.apk',
              'FastScan-Next-Manual.md', 'SHA256SUMS']
+    for name in companion_apks:
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*\.apk', name) or name in names:
+            raise RuntimeError('Invalid or duplicate companion APK name')
+        names.append(name)
     assets = {name: directory / name for name in names}
     for path in [*assets.values(), directory / 'RELEASE_NOTES.md']:
         if not path.is_file():
             raise RuntimeError(f'Missing release file: {path}')
+    if companion_apks:
+        checksums = (directory / 'SHA256SUMS').read_text(encoding='utf-8').splitlines()
+        for name in companion_apks:
+            expected = hashlib.sha256(assets[name].read_bytes()).hexdigest() + '  ' + name
+            if sum(line == expected for line in checksums) != 1:
+                raise RuntimeError('Companion APK is missing from SHA256SUMS or checksum differs: ' + name)
     result = subprocess.run(['gh', 'api', f'repos/{{owner}}/{{repo}}/releases/tags/{tag}'],
                             capture_output=True, text=True)
     if result.returncode == 0:
@@ -57,8 +68,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tag', required=True)
     parser.add_argument('--assets', type=Path, required=True)
+    parser.add_argument('--companion-apk', action='append', default=[])
     args = parser.parse_args()
     try:
-        publish(args.tag, args.assets)
+        publish(args.tag, args.assets, args.companion_apk)
     except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'Release verification failed: {error}\n')

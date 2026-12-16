@@ -62,3 +62,11 @@ App 内部版本 3.0.9 / 3000011，沿用现有 release 签名。新增脚本与
 最新基础版本可以保留其 `_1`、`_2` 修复包。发布较新基础版本及其修复包时，旧基础版本只保留不带后缀的基础 Release；删除旧版本修复包 Release 及附件，保留历史 Git 标签和更新日志。本次发布 3.0.9_1 后删除 3.0.8_1 Release，保留 3.0.8。清理前先确认新版本正式发布成功，不删除基础 Release，不改写历史标签。
 
 3.0.9_1 已获用户授权发布：更新 32 位低地址采集核心与启动公告修复，APK 内部版本仍为 3.0.9 / 3000011。核心通过 ./package all --amice 生成并与 App 同步。
+
+## 3.0.10 打包
+
+App 版本 3.0.10 / 3000012，核心更新检查默认版本同步为 3.0.10；沿用现有 release 签名、R8 与资源裁剪。先以 `FSCAN_APPS_DIAGNOSTIC_AUTORUN=OFF ./package all --amice` 生成三平台完整核心，同步本地 test 与 App 两架构配套文件，再构建 APK。包含云手机进程枚举兼容和 PID/UID 精确校验。
+
+用户已授权发布 3.0.10，使用 v3.0.10 标签触发 Actions。完整包新增 ssg/Sea-GameGuardian-v0.1.6.apk，SGG 使用原构建脚本重新构建并同步同批两架构核心；软件版本保持 0.1.6、原 GG 引擎保持 102.0。清单的 sgg_apk 同时决定 ZIP 内路径和单独 APK 附件，Actions 将该附件交给幂等发布器并保留校验后的构建产物；未声明或校验失败的 APK 不发布。CI 对 FastScan 与 SGG 内置核心逐字节比对。
+
+KPM 使用 released 中已验证的 5.0.081131 正式模块，配套三种 SO 按当前 core-fs MemoryReader ABI 构建并在已加载相同版本 KPM 的 ARM64 真机分别通过 44 项读写检查。工作树移除旧 fscan-prctl.kpm/libkpm.so，新增版本化 KPM、libfscan_standard/safe/fast.so、使用说明和支持范围图片；RT、Pointer Chain Test 1.9 与 libfs.a 保留当前产物。新基础版发布成功后按规则删除旧 v3.0.9_1 Release，保留 v3.0.9 基础 Release、历史标签与日志。
