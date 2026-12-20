@@ -6,21 +6,16 @@
   "notes": "releases/3.0.10.md",
   "source_archive": {
     "name": "FastScan-Next-V3.0.10.zip",
-    "sha256": "2b40ed2338028dc2bc289595037c2943f9916f2da4851236c480353fff96e786",
-    "description": "以更新前已发布的 3.0.10 完整包为来源，本次更新 FastScan 资源、SGG 0.1.7、手册及说明；KPM、Pointer Chain Test 和 libfs 沿用配套版本。",
+    "sha256": "87e368dfbf1070468060dea19f6d8f54fd7770af996f1de81dfa5c7c2d082bf3",
+    "description": "以本日已发布的 SGG 0.1.7 配套完整包为来源，仅更新 FastScan 进程重启识别修复和说明；SGG、核心与其他配套文件保持不变。",
     "modified_files": [
       "FastScan-V3.0.10.apk",
       "FastScan-Next-使用手册.md",
       "更新日志.md",
-      "ssg/README.md",
       "注意事项.txt"
     ],
-    "added_files": [
-      "ssg/Sea-GameGuardian-v0.1.7.apk"
-    ],
-    "removed_files": [
-      "ssg/Sea-GameGuardian-v0.1.6.apk"
-    ]
+    "added_files": [],
+    "removed_files": []
   },
   "directories": [
     "内核驱动/",
@@ -41,14 +36,14 @@
     {
       "source": "FastScan-Next-使用手册.md",
       "archive_path": "FastScan-Next-使用手册.md",
-      "size": 70517,
-      "sha256": "15201916ecad25dc45e813dfa09f4343bec1ca502dcd6a16cbc22c2c470ef587"
+      "size": 71035,
+      "sha256": "19f583e55a2a9b1e1427531c1ad38d8906af5754a2c0cc190879895bb88b876f"
     },
     {
       "source": "releases/3.0.10.md",
       "archive_path": "更新日志.md",
-      "size": 2850,
-      "sha256": "77716bdfd9983a30642099ffac776d48bf24c60d319980ac911636893c10c8ff"
+      "size": 3402,
+      "sha256": "05876232dcf731300bec15acd8de721b5982a0fd6076ed71028a2b15921e4e25"
     },
     {
       "source": "内核驱动/kpm/注意kpm不一定适配全机型",
@@ -144,13 +139,13 @@
       "source": "扫描软件/FastScan-V3.0.10.apk",
       "archive_path": "FastScan-V3.0.10.apk",
       "size": 23696909,
-      "sha256": "294dbd69f9fb42d4f153f50d8adb190e0e7e0a48003899420833321e2394144f"
+      "sha256": "216c29110f42a3057a1df1a779d34ae13ca16c959d3919226487787186c81f89"
     },
     {
       "source": "注意事项.txt",
       "archive_path": "注意事项.txt",
-      "size": 2847,
-      "sha256": "d91827607a7070a40e4d822dda9d561ff2f2dc1d9b9a9c9b438632a76a1ffd2c"
+      "size": 3014,
+      "sha256": "d3380422c6f4368dea2fa3b896aca271cc64b639c7f904b8e23c7fb8b86870ff"
     },
     {
       "source": "测试软件/Pointer-Chain-Test-1.9.apk",
