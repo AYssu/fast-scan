@@ -77,3 +77,11 @@ KPM 使用 released 中已验证的 5.0.081131 正式模块，配套三种 SO �
 用户明确要求“把在线版本下了换成新的”，本次例外直接替换现有 v3.0.10 附件，保持 App 3.0.10 / 3000012、SGG 0.1.6 与历史标签不变。FastScan 采用已重新构建并验证的 Root 工作目录、权限状态刷新及加载诊断版本，SGG 通过原脚本重新打包同批核心。替换前将原附件与 Release 元数据保存在本地，新文件完成校验后短暂转草稿、替换附件并核对全部下载哈希，再恢复正式发布。
 
 现有 Actions 的默认发布保护继续生效：不允许普通重跑覆盖不同附件。本次手动更新的附件对应 main 上新的分发提交；原 v3.0.10 标签仍是首次发布快照，重跑旧标签发布会因附件不同而拒绝，避免回滚。需要当前完整产物时下载 Release APK/ZIP；main 的 CI 继续验证最新清单、完整包及 FastScan/SGG 六个核心文件一致性。
+
+## 2026-12-20 资源更新与 SGG 0.1.7
+
+用户授权升级 SGG 至 0.1.7 / 5348，并更新原 FastScan 3.0.10 发布资源；FastScan 仍为 3.0.10 / 3000012。通过原 SGG 脚本重新构建，FastScan 使用现有 release 构建；两款应用采用本批已由 core-fs/package 统一生成并验证的两架构配套核心。
+
+本次不新增 FastScan 版本或改写历史标签，保留现有 Actions 的校验和幂等发布保护；手动更新既有 Release 前完整备份旧附件与元数据，所有新文件和打包校验通过后才替换，核对远端哈希后恢复正式可下载状态。清单改为 ssg/Sea-GameGuardian-v0.1.7.apk，原 0.1.6 APK 从当前分发目录和 Release 附件移除，历史 Git 内容保留。对外更新说明仅列功能、体验和修复。
+
+FastScan 历史 release 使用 `/home/sking/.config/.android/debug.keystore`，其证书 SHA-256 为 `97e22c9f7bc1f09fdec8ba308d0fd3d0eebcc2ce0bba60f0e9252530efbd1244`；本机 `~/.android/debug.keystore` 属于 SGG，二者不能混用。保持现有签名配置，通过 `ANDROID_USER_HOME=/home/sking/.config/.android ./gradlew :app:assembleRelease --console=plain` 构建 FastScan 正式产物，并用 apksigner 与更新前附件核对证书。SGG 继续走原脚本和原签名。

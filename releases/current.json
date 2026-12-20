@@ -1,22 +1,26 @@
 {
   "version": "3.0.10",
-  "release_date": "2026-12-17",
+  "release_date": "2026-12-20",
   "apk": "FastScan-V3.0.10.apk",
   "manual": "FastScan-Next-使用手册.md",
   "notes": "releases/3.0.10.md",
   "source_archive": {
     "name": "FastScan-Next-V3.0.10.zip",
-    "sha256": "adfd4f21a3b86644b07b9a8e8337066c5c09aa23a95b753962bd2e000abdd8ea",
-    "description": "2026-12-17 原位更新 3.0.10 的输入快照：FastScan Root 工作目录/状态刷新修复，SGG 同步同批新版诊断核心；KPM、测试工具、libfs 沿用已验证配套产物。",
+    "sha256": "2b40ed2338028dc2bc289595037c2943f9916f2da4851236c480353fff96e786",
+    "description": "以更新前已发布的 3.0.10 完整包为来源，本次更新 FastScan 资源、SGG 0.1.7、手册及说明；KPM、Pointer Chain Test 和 libfs 沿用配套版本。",
     "modified_files": [
+      "FastScan-V3.0.10.apk",
       "FastScan-Next-使用手册.md",
       "更新日志.md",
-      "FastScan-V3.0.10.apk",
-      "ssg/Sea-GameGuardian-v0.1.6.apk",
       "ssg/README.md",
       "注意事项.txt"
     ],
-    "added_files": []
+    "added_files": [
+      "ssg/Sea-GameGuardian-v0.1.7.apk"
+    ],
+    "removed_files": [
+      "ssg/Sea-GameGuardian-v0.1.6.apk"
+    ]
   },
   "directories": [
     "内核驱动/",
@@ -37,14 +41,14 @@
     {
       "source": "FastScan-Next-使用手册.md",
       "archive_path": "FastScan-Next-使用手册.md",
-      "size": 69795,
-      "sha256": "9dc7fbbff961889e79e8861bfb8f001524a5a237fd3144734c63f19f37ec30f9"
+      "size": 70517,
+      "sha256": "15201916ecad25dc45e813dfa09f4343bec1ca502dcd6a16cbc22c2c470ef587"
     },
     {
       "source": "releases/3.0.10.md",
       "archive_path": "更新日志.md",
-      "size": 1898,
-      "sha256": "5e813b298aaf05aa68fc532def4649589c8e0bc53dd7033b4dbae1fd95137bd1"
+      "size": 2850,
+      "sha256": "77716bdfd9983a30642099ffac776d48bf24c60d319980ac911636893c10c8ff"
     },
     {
       "source": "内核驱动/kpm/注意kpm不一定适配全机型",
@@ -139,14 +143,14 @@
     {
       "source": "扫描软件/FastScan-V3.0.10.apk",
       "archive_path": "FastScan-V3.0.10.apk",
-      "size": 22314893,
-      "sha256": "4d081316a6b12b9680636087df321e14f172d642f9171d5a7f0aa9f488acb9a8"
+      "size": 23696909,
+      "sha256": "294dbd69f9fb42d4f153f50d8adb190e0e7e0a48003899420833321e2394144f"
     },
     {
       "source": "注意事项.txt",
       "archive_path": "注意事项.txt",
-      "size": 2799,
-      "sha256": "f68366a6172e68deaedace3713aa0490f53a87ba23eeff37354c3ae3907cda09"
+      "size": 2847,
+      "sha256": "d91827607a7070a40e4d822dda9d561ff2f2dc1d9b9a9c9b438632a76a1ffd2c"
     },
     {
       "source": "测试软件/Pointer-Chain-Test-1.9.apk",
@@ -161,16 +165,16 @@
       "sha256": "b6944e62518fe33c4854d448a3cc01165cfa523de0934fad4f5f68ce7e78124f"
     },
     {
-      "source": "ssg/Sea-GameGuardian-v0.1.6.apk",
-      "archive_path": "ssg/Sea-GameGuardian-v0.1.6.apk",
-      "size": 43592941,
-      "sha256": "4672454d65828069733ced2765b8618ae33ae2c7822fcdf4bc070ebb52280eb5"
+      "source": "ssg/Sea-GameGuardian-v0.1.7.apk",
+      "archive_path": "ssg/Sea-GameGuardian-v0.1.7.apk",
+      "size": 44936429,
+      "sha256": "35257e03cd50c5a7d7df1e7b8f47a16bd454a1812aff1225c611776f513cb5ee"
     },
     {
       "source": "ssg/README.md",
       "archive_path": "ssg/README.md",
-      "size": 973,
-      "sha256": "4e05e58d55ec1b99262af31fe6819ee2b78ad89ecd0fe27bf6b7c165956430d3"
+      "size": 1991,
+      "sha256": "26e528c367ce3c529aad9fd9ffa224121b4241259374bf61cf6c7ae9e5ef659b"
     },
     {
       "source": "内核驱动/kpm/FastScan-5.0.081131.kpm",
@@ -211,5 +215,5 @@
   ],
   "manual_asset": "FastScan-Next-Manual.md",
   "test_apk": "测试软件/Pointer-Chain-Test-1.9.apk",
-  "sgg_apk": "ssg/Sea-GameGuardian-v0.1.6.apk"
+  "sgg_apk": "ssg/Sea-GameGuardian-v0.1.7.apk"
 }

@@ -28,15 +28,17 @@ FastScan 是面向 Android 的指针链扫描与验证工具。选择目标进�
 
 这个仓库提供安装包、使用文档、指针测试工具及配套模板，不是完整 Android 应用与扫描核心的源码仓库。
 
-> 仓库版本：**3.0.10**，配套 SGG **0.1.6**、KPM **5.0.081131**。正式发布及下载以 Releases 为准。
+> 仓库版本：**3.0.10**，配套 SGG **0.1.7**、KPM **5.0.081131**。正式发布及下载以 Releases 为准。
 
 <br clear="right" />
 
 ## 本次更新
 
-修复部分云手机无法获取应用进程、旧进程残留及部分环境启动核心失败的问题。Root 授权变化后自动复检，主界面与悬浮窗同步状态；加载失败会给出具体原因。SGG 内置核心已同步更新，完整包附 KPM v5 及三种配套读写库。
+SGG 升级至 **0.1.7**，新增指针链条跳转：可直接粘贴 FS 链条或导入 TXT，单条可保存完整路径，多条批量加入最终地址。模块解析统一使用 FS，设置新增搜索与扫描共用的缺页检测。
 
-2026-12-17 已更新原 3.0.10 发布包；之前下载的用户请重新下载并覆盖安装。
+FastScan 与 SGG 的 MCP 连接无需访问令牌，复制标准连接配置即可使用；SGG 与内置 FS 工具共用一个服务入口，FS 工具仍需有效账号。
+
+**2026-12-20 更新现有 3.0.10 发布资源。** FastScan 版本保持 3.0.10，SGG 为 0.1.7；之前下载的用户请重新下载并覆盖安装。
 
 ## 下载安装
 
@@ -46,7 +48,7 @@ FastScan 是面向 Android 的指针链扫描与验证工具。选择目标进�
 | --- | --- | --- |
 | **FastScan-Next-V3.0.10.zip** | 首次使用，或需要配套工具 | FastScan、SGG、Pointer Chain Test、离线手册、可选驱动、libfs C++ 与 Lua 模板。 |
 | **FastScan-V3.0.10.apk** | 只需要安装或升级应用 | Android 安装包，支持 ARM64 与 x86_64。 |
-| **Sea-GameGuardian-v0.1.6.apk** | 使用 SGG 内存工具与内置基址工具 | SGG 独立安装包，包名 `com.sea.tools`；完整包内位于 `ssg/`。 |
+| **Sea-GameGuardian-v0.1.7.apk** | 使用 SGG 内存工具与内置基址工具 | SGG 独立安装包，包名 `com.sea.tools`；完整包内位于 `ssg/`。 |
 | **FastScan-Next-Manual.md** | 希望离线查阅操作 | 使用流程、参数说明、MCP 连接与常见问题。 |
 | **SHA256SUMS** | 需要核对下载完整性 | 对应发布附件的 SHA-256 校验值。 |
 
@@ -56,11 +58,11 @@ FastScan 是面向 Android 的指针链扫描与验证工具。选择目标进�
 
 GitHub 自动生成的 **Source code** 压缩包是本仓库快照。日常安装请选择发布附件中的 APK 或完整包；驱动按需使用，无需复制进 APK。
 
-## SGG · Sea GameGuardian 0.1.6
+## SGG · Sea GameGuardian 0.1.7
 
 [ssg 目录](ssg/)提供 SGG 安装包。SGG 可进行数值搜索、保存、内存查看与调试，并内置 FS 基址扫描、对比、过滤和格式转换工具；账号在 SGG 内单独配置。
 
-本次重新构建 SGG，将 ARM64 与 x86_64 内置扫描核心同步到 FastScan 3.0.10 使用的同一批产物。SGG 版本仍为 0.1.6，原 GG 引擎版本保留 102.0；SGG 和 FastScan 是两个独立应用，可同时安装。
+SGG 0.1.7 新增指针链条跳转和全局缺页检测，内置 ARM64 与 x86_64 扫描核心和 FastScan 使用同一批产物。原 GG 引擎保持 102.0；两个应用可同时安装。具体使用方法见 [SGG 说明](ssg/README.md)。
 
 ## KPM · FastScan 5.0.081131
 
@@ -173,12 +175,18 @@ adb -s DEVICE_SERIAL forward tcp:47653 tcp:37653
 
 在支持 Streamable HTTP 的客户端中填写：
 
-```text
-地址：http://127.0.0.1:47653/mcp
-请求头：Authorization: Bearer <手机页面显示的访问令牌>
+```json
+{
+  "mcpServers": {
+    "fastscan": {
+      "type": "http",
+      "url": "http://127.0.0.1:47653/mcp"
+    }
+  }
+}
 ```
 
-服务默认只监听手机本机，转发断开后需重新建立连接。访问令牌不是 FastScan 账号密码，不要公开。
+连接无需访问令牌或认证请求头。服务默认只监听手机本机，转发断开后需重新建立连接。
 
 内存写入默认关闭，需要在手机端单独授权，客户端不能自行开启。连接方式、工具与权限边界见手册中的 MCP 服务章节。
 
@@ -196,7 +204,7 @@ adb -s DEVICE_SERIAL forward tcp:47653 tcp:37653
 fast-scan/
 ├── 扫描软件/                  FastScan 3.0.10
 ├── 测试软件/                  Pointer Chain Test 1.9
-├── ssg/                       Sea GameGuardian 0.1.6
+├── ssg/                       Sea GameGuardian 0.1.7
 ├── 动态基址模板/
 │   ├── cpp模板/               libfs.a、头文件与 C++ 示例
 │   └── lua模板/               Lua 链路示例
@@ -209,4 +217,4 @@ fast-scan/
 
 可以在 [Issues](https://github.com/AYssu/fast-scan/issues) 或 QQ 群 **903485530** 反馈。请提供应用版本、设备型号、Android 版本、读取器、复现步骤及必要截图或日志；链路问题尽量附上对应参数与一条可核对的链路。
 
-分享前请隐去账号、密码和 MCP 访问令牌。只在已获授权的设备和应用上使用，并在操作前保存重要数据。
+分享前请隐去账号、密码和个人信息。只在已获授权的设备和应用上使用，并在操作前保存重要数据。
