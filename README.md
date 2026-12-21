@@ -28,7 +28,7 @@ FastScan 是面向 Android 的指针链扫描与验证工具。选择目标进�
 
 这个仓库提供安装包、使用文档、指针测试工具及配套模板，不是完整 Android 应用与扫描核心的源码仓库。
 
-> 仓库版本：**3.0.10**，配套 SGG **0.1.7**、Pointer Chain Test **2.0**、KPM **5.0.081131**。正式发布及下载以 Releases 为准。
+> 仓库版本：**3.0.10**，配套 SGG **0.1.8**、Pointer Chain Test **2.0**、KPM **5.0.211650**。正式发布及下载以 Releases 为准。
 
 <br clear="right" />
 
@@ -38,11 +38,11 @@ FastScan 是面向 Android 的指针链扫描与验证工具。选择目标进�
 
 修复应用退出重开后一直显示“进程未运行”的问题，同一目标的唯一运行实例会自动识别新 PID；多实例仍防止误切换。原 3.0.10 安装包及完整包已替换，请重新下载覆盖安装。
 
-SGG 升级至 **0.1.7**，新增指针链条跳转：可直接粘贴 FS 链条或导入 TXT，单条可保存完整路径，多条批量加入最终地址。模块解析统一使用 FS，设置新增搜索与扫描共用的缺页检测。
+SGG 升级至 **0.1.8**，更新顶部展开提示和 FS 悬浮图标。支持指针链条跳转：可直接粘贴 FS 链条或导入 TXT，单条可保存完整路径，多条批量加入最终地址。模块解析统一使用 FS，设置新增搜索与扫描共用的缺页检测。
 
 FastScan 与 SGG 的 MCP 连接无需访问令牌，复制标准连接配置即可使用；SGG 与内置 FS 工具共用一个服务入口，FS 工具仍需有效账号。
 
-**2026-12-21 更新现有 3.0.10 发布资源。** 本次升级配套测试工具至 2.0，FastScan 保持 3.0.10、SGG 保持 0.1.7；只更新测试工具可单独下载其 APK。
+**2026-12-21 更新现有 3.0.10 发布资源。** 本次升级 SGG 至 0.1.8、KPM 至 5.0.211650；FastScan 继续使用 3.0.10，Pointer Chain Test 保持 2.0。SGG 和测试工具均可单独下载 APK。
 
 ## 下载安装
 
@@ -52,7 +52,7 @@ FastScan 与 SGG 的 MCP 连接无需访问令牌，复制标准连接配置即�
 | --- | --- | --- |
 | **FastScan-Next-V3.0.10.zip** | 首次使用，或需要配套工具 | FastScan、SGG、Pointer Chain Test、离线手册、可选驱动、libfs C++ 与 Lua 模板。 |
 | **FastScan-V3.0.10.apk** | 只需要安装或升级应用 | Android 安装包，支持 ARM64 与 x86_64。 |
-| **Sea-GameGuardian-v0.1.7.apk** | 使用 SGG 内存工具与内置基址工具 | SGG 独立安装包，包名 `com.sea.tools`；完整包内位于 `ssg/`。 |
+| **Sea-GameGuardian-v0.1.8.apk** | 使用 SGG 内存工具与内置基址工具 | SGG 独立安装包，包名 `com.sea.tools`；完整包内位于 `ssg/`。 |
 | **Pointer-Chain-Test-v2.0.apk** | 验证扫描、读取及子进程选择 | 独立测试工具；完整包内位于 `测试软件/`。 |
 | **FastScan-Next-Manual.md** | 希望离线查阅操作 | 使用流程、参数说明、MCP 连接与常见问题。 |
 | **SHA256SUMS** | 需要核对下载完整性 | 对应发布附件的 SHA-256 校验值。 |
@@ -63,19 +63,19 @@ FastScan 与 SGG 的 MCP 连接无需访问令牌，复制标准连接配置即�
 
 GitHub 自动生成的 **Source code** 压缩包是本仓库快照。日常安装请选择发布附件中的 APK 或完整包；驱动按需使用，无需复制进 APK。
 
-## SGG · Sea GameGuardian 0.1.7
+## SGG · Sea GameGuardian 0.1.8
 
 [ssg 目录](ssg/)提供 SGG 安装包。SGG 可进行数值搜索、保存、内存查看与调试，并内置 FS 基址扫描、对比、过滤和格式转换工具；账号在 SGG 内单独配置。
 
-SGG 0.1.7 新增指针链条跳转和全局缺页检测，内置 ARM64 与 x86_64 扫描核心和 FastScan 使用同一批产物。原 GG 引擎保持 102.0；两个应用可同时安装。具体使用方法见 [SGG 说明](ssg/README.md)。
+SGG 提供指针链条跳转和全局缺页检测；0.1.8 更新顶部展开提示和 FS 悬浮图标。内置 ARM64 与 x86_64 扫描核心和 FastScan 使用同一批产物。原 GG 引擎保持 102.0；两个应用可同时安装。具体使用方法见 [SGG 说明](ssg/README.md)。
 
-## KPM · FastScan 5.0.081131
+## KPM · FastScan 5.0.211650
 
-[KPM 目录](内核驱动/kpm/)包含正式模块和三种 ARM64 读写库。先通过兼容的 KernelPatch/APatch 环境加载 `FastScan-5.0.081131.kpm`，再在应用的内核读写设置中选择所需 SO。
+[KPM 目录](内核驱动/kpm/)包含正式模块和三种 ARM64 读写库。先通过兼容的 KernelPatch/APatch 环境加载 `FastScan-5.0.211650.kpm`，再在应用的内核读写设置中选择所需 SO。
 
 | 文件 | 用途 |
 | --- | --- |
-| `FastScan-5.0.081131.kpm` | 内核模块，提供读写、进程与模块查询、硬件断点等接口。 |
+| `FastScan-5.0.211650.kpm` | 内核模块，提供读写、进程与模块查询、硬件断点等接口。 |
 | `libfscan_standard.so` | 普通读写，建议先用此库验证。 |
 | `libfscan_safe.so` | 使用独立的 safe 读取接口。 |
 | `libfscan_fast.so` | 使用独立的 fast 读取接口。 |
@@ -224,8 +224,8 @@ adb -s DEVICE_SERIAL forward tcp:47653 tcp:37653
 ```text
 fast-scan/
 ├── 扫描软件/                  FastScan 3.0.10
-├── 测试软件/                  Pointer Chain Test 1.9
-├── ssg/                       Sea GameGuardian 0.1.7
+├── 测试软件/                  Pointer Chain Test 2.0
+├── ssg/                       Sea GameGuardian 0.1.8
 ├── 动态基址模板/
 │   ├── cpp模板/               libfs.a、头文件与 C++ 示例
 │   └── lua模板/               Lua 链路示例

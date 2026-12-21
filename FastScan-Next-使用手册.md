@@ -29,9 +29,9 @@
 
 退出再打开目标应用后，FastScan 会在重新查询时自动识别同一完整进程名、同一 UID 的唯一新 PID，无需重新选择。页面保持可见时，约每 3 秒发起一次查询，实际显示时间还包含查询耗时。曾出现同名同 UID 多实例时，不会自动切换到其他存活实例；有歧义时请重新选择，确认所有实例均退出后可自动识别唯一新实例。运行中的扫描仍绑定任务开始时的目标。
 
-## 2026-12-20 资源更新
+## 2026-12-21 配套资源更新
 
-FastScan 仍为 3.0.10（3000012）；配套 SGG 升级至 0.1.7（5348）。MCP 连接不再需要访问令牌，以下连接示例均为新配置。
+FastScan 仍为 3.0.10（3000012）；配套 SGG 升级至 0.1.8（5349），KPM 更新至 5.0.211650。SGG 的普通提示采用顶部展开效果，FS 图标贴合圆角外框。MCP 连接不再需要访问令牌，以下连接示例均为新配置。
 
 ### SGG 指针链条跳转
 
@@ -52,8 +52,8 @@ SGG 的 MCP 入口为“设置 → MCP 服务”，默认端口 18765；SGG 与�
 - 列表只保留当前可验证的运行进程；子进程显示完整进程名，分身和多用户保留各自 UID。
 - 选择和执行时校验同一个 PID、UID 与进程名，目标退出或身份改变后提示重新选择，避免操作其他实例。
 - App 版本为 3.0.10（3000012），配套核心同步更新；保留此前的 32 位低地址和启动公告修复。
-- 完整包新增 `ssg/`，提供 Sea GameGuardian 0.1.7 安装包，并更新其内置扫描核心；GitHub 同时提供 SGG 单独下载。
-- KPM 更新为 5.0.081131，配套提供 `libfscan_standard.so`、`libfscan_safe.so` 和 `libfscan_fast.so`；旧 `libkpm.so` 不再附带。
+- 完整包新增 `ssg/`，提供 Sea GameGuardian 0.1.8 安装包，并更新其内置扫描核心；GitHub 同时提供 SGG 单独下载。
+- KPM 更新为 5.0.211650，配套提供 `libfscan_standard.so`、`libfscan_safe.so` 和 `libfscan_fast.so`；旧 `libkpm.so` 不再附带。
 
 ## 3.0.9_1 修复说明
 
@@ -239,7 +239,7 @@ scan 路径与数据目录下方共用一个「恢复默认路径」按钮，一
 
 - KPM 普通读取器路径：`/storage/emulated/0/AAAaaA阿夜夜/FastScan/内核驱动/kpm/libfscan_standard.so`；需要时可选择同目录 `libfscan_safe.so` 或 `libfscan_fast.so`。
 - RT 读取器路径：`/storage/emulated/0/AAAaaA阿夜夜/FastScan/内核驱动/rt/librthookpro.so`。
-- `FastScan-5.0.081131.kpm` 是驱动模块，`RThook.zip` 是配套安装包，**它们不是读取器路径，不能填进 `.so` 输入框**。
+- `FastScan-5.0.211650.kpm` 是驱动模块，`RThook.zip` 是配套安装包，**它们不是读取器路径，不能填进 `.so` 输入框**。
 - 解压位置改变后，上述路径也要改变。发布包附带驱动不代表兼容所有机型，尤其要阅读 KPM 的机型提示。
 
 内核模式操作目标时，请按驱动要求让目标应用保持前台。若切到 FastScan 后读取失败，可用系统小窗/分屏保持目标前台，再重试；不同系统和驱动的后台行为可能不同。测试通过也不保证能读取所有进程或所有内存页。
@@ -248,11 +248,11 @@ scan 路径与数据目录下方共用一个「恢复默认路径」按钮，一
 
 需要自行构建读取器时，可参考发布方的 libscan 项目和接口说明；不要混用其它软件不兼容的动态库，也不要运行来源不明的驱动。
 
-本包 KPM 5.0.081131 与三种 SO 用于 ARM64，要求兼容的 KernelPatch/APatch 环境（KernelPatch 最低 0.13.3）。三个 SO 共用同一 KPM，safe/fast 是独立访问方式，不保证更快；请求失败直接报错，不会自动换成普通读写。支持范围见 `内核驱动/kpm/支持范围.png`，实际能力以设备测试为准。KPM 的持续断点、原生帧指针调用链、触摸及陀螺仪是额外接口，不表示 FastScan 所有功能都已接入，也不代表可获得完整 Java/JIT 调用栈。
+本包 KPM 5.0.211650 与三种 SO 用于 ARM64，要求兼容的 KernelPatch/APatch 环境（KernelPatch 最低 0.13.3）。三个 SO 共用同一 KPM，safe/fast 是独立访问方式，不保证更快；请求失败直接报错，不会自动换成普通读写。支持范围见 `内核驱动/kpm/支持范围.png`，实际能力以设备测试为准。KPM 的持续断点、原生帧指针调用链、触摸及陀螺仪是额外接口，不表示 FastScan 所有功能都已接入，也不代表可获得完整 Java/JIT 调用栈。
 
-## 配套 SGG 0.1.6
+## 配套 SGG 0.1.8
 
-完整包 `ssg/Sea-GameGuardian-v0.1.6.apk` 为 Sea GameGuardian，包名 `com.sea.tools`。GitHub Release 同时提供该 APK 独立下载，和 FastScan 可以并存安装。SGG 软件版本为 0.1.6，底部原 GG 引擎版本仍为 102.0。
+完整包 `ssg/Sea-GameGuardian-v0.1.8.apk` 为 Sea GameGuardian，包名 `com.sea.tools`。GitHub Release 同时提供该 APK 独立下载，和 FastScan 可以并存安装。SGG 软件版本为 0.1.8，底部原 GG 引擎版本仍为 102.0。
 
 SGG 提供数值搜索、保存列表、内存查看及调试；其内置 FS 工具支持基址扫描、对比、过滤与格式转换。本次内置的两架构 scan、assets.dat、app-tool 与 FastScan 3.0.10 同批更新。SGG 账号需在自己的账号管理中配置，FS 工具仍受对应授权与读取权限限制；更换内核读写模式时选择兼容的 SO，并先运行读写测试。
 

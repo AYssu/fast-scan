@@ -95,3 +95,10 @@ FastScan 历史 release 使用 `/home/sking/.config/.android/debug.keystore`，�
 用户授权更新现有 3.0.10 Release 的测试工具及 README。分发目录替换为 测试软件/Pointer-Chain-Test-v2.0.apk，原 1.9 从当前目录移除，保留历史 Git 记录；FastScan、SGG、核心、驱动及模板保持原文件。打包脚本将 test_apk 与 sgg_apk 同时输出为经清单校验的独立附件，Actions 同时传给现有幂等发布器，不放宽旧附件覆盖保护。
 
 本次原位更新先备份并校验所有线上附件，使用统一分发打包脚本生成完整包、手册与 SHA256SUMS，更新既有 Release 内容和相应附件并核对远端哈希；不新增版本、不移动历史标签。README 的测试工具介绍与截图、离线手册同步更新。
+
+
+## 2026-12-21 SGG 0.1.8 与 KPM 5.0.211650
+
+按用户要求更新现有 3.0.10 Release，FastScan 3.0.10 / 3000012 保持；SGG 通过 `bash scripts/build.sh` 重建为 0.1.8 / 5349，沿用原签名。扫描核心未修改，包内两架构核心与 FastScan APK 逐字节核对。当前 SGG 顶部提示及 FS 图标边缘修复一并纳入。
+
+KPM 使用已验证的 `released/FastScan-5.0.211650.kpm` 正式产物，更新支持图；未发布 Debug KPM 或内部验证资料。公开 ABI 保持，保留现有三种读写 SO。当前目录移除旧 SGG APK 与旧 KPM，Git 历史保留。发布前备份线上附件/元数据并核对摘要，更新完整包、SGG 独立 APK、手册与校验清单；保留 FastScan 和测试工具独立 APK，验证远端下载一致后恢复正式状态，不改写历史标签。
