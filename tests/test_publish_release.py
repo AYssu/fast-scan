@@ -93,3 +93,25 @@ class PublishReleaseTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'companion APK'):
                     publisher.publish('v3.0.10', Path(self.temporary.name), names)
                 run.assert_not_called()
+
+    def test_pointer_test_and_sgg_are_both_published_and_checked(self):
+        directory = Path(self.temporary.name)
+        for name in ['FastScan-Next-V3.0.10.zip', 'FastScan-V3.0.10.apk', 'FastScan-Next-Manual.md', 'RELEASE_NOTES.md']:
+            (directory / name).write_bytes(b'fixture')
+        companions = ['Pointer-Chain-Test-v2.0.apk', 'Sea-GameGuardian-v0.1.7.apk']
+        for name in companions:
+            (directory / name).write_bytes(name.encode())
+        (directory / 'SHA256SUMS').write_text(''.join(
+            hashlib.sha256((directory / name).read_bytes()).hexdigest() + '  ' + name + '\n'
+            for name in companions))
+        with patch.object(publisher.subprocess, 'run', side_effect=[
+            subprocess.CompletedProcess([], 1, '', 'HTTP 404'), subprocess.CompletedProcess([], 0),
+        ]) as run:
+            publisher.publish('v3.0.10', directory, companions)
+            for name in companions:
+                self.assertIn(str(directory / name), run.call_args.args[0])
+        (directory / companions[0]).write_bytes(b'changed pointer test')
+        with patch.object(publisher.subprocess, 'run') as run:
+            with self.assertRaisesRegex(RuntimeError, 'checksum differs'):
+                publisher.publish('v3.0.10', directory, companions)
+            run.assert_not_called()

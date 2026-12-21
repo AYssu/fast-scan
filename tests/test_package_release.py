@@ -79,6 +79,10 @@ class PackageReleaseTests(unittest.TestCase):
         release.package(self.root, 'v3.0.2', self.output)
         with zipfile.ZipFile(self.output / 'FastScan-Next-V3.0.2.zip') as archive:
             self.assertEqual(archive.read(name), data)
+        self.assertEqual((self.output / Path(name).name).read_bytes(), data)
+        self.assertIn(hashlib.sha256(data).hexdigest() + '  ' + Path(name).name + '\n',
+                      (self.output / 'SHA256SUMS').read_text())
+        self.assertIn(Path(name).name, (self.output / 'RELEASE_NOTES.md').read_text())
 
     def save(self):
         (self.root / 'releases/current.json').write_text(json.dumps(self.manifest, ensure_ascii=False), encoding='utf-8')
@@ -109,6 +113,7 @@ class PackageReleaseTests(unittest.TestCase):
             self.assertEqual(archive.read(name), data)
             self.assertEqual(archive.read(test_name), b'pointer test')
         self.assertEqual((self.output / Path(name).name).read_bytes(), data)
+        self.assertEqual((self.output / Path(test_name).name).read_bytes(), b'pointer test')
         self.assertIn('  ' + Path(name).name + '\n', (self.output / 'SHA256SUMS').read_text())
         self.assertIn(Path(name).name, (self.output / 'RELEASE_NOTES.md').read_text())
 

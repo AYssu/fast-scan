@@ -42,7 +42,7 @@ jobs:
           cd build/release
           sha256sum -c SHA256SUMS
 
-      - name: Retain verified distribution including SGG and KPM
+      - name: Retain verified distribution including Pointer Chain Test, SGG and KPM
         uses: actions/upload-artifact@v4
         with:
           name: fastscan-release-${{ github.sha }}
@@ -81,9 +81,11 @@ jobs:
           persist-credentials: false
       - name: Publish release or verify identical existing assets
         run: |
-          SGG_APK="$(python3 -c 'import json,pathlib; value=json.load(open("releases/current.json")).get("sgg_apk"); print(pathlib.PurePosixPath(value).name if value else "")')"
           companion_args=()
-          if [ -n "$SGG_APK" ]; then
-            companion_args+=(--companion-apk "$SGG_APK")
-          fi
+          for key in test_apk sgg_apk; do
+            COMPANION_APK="$(python3 -c 'import json,pathlib,sys; value=json.load(open("releases/current.json")).get(sys.argv[1]); print(pathlib.PurePosixPath(value).name if value else "")' "$key")"
+            if [ -n "$COMPANION_APK" ]; then
+              companion_args+=(--companion-apk "$COMPANION_APK")
+            fi
+          done
           python3 release-tools/scripts/publish_release.py --tag "$RELEASE_TAG" --assets build/release "${companion_args[@]}"

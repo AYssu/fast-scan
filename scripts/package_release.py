@@ -120,8 +120,10 @@ def validate(root: Path, tag: str) -> dict:
 def release_notes(root: Path, manifest: dict) -> str:
     version = manifest['version']
     companion = ''
+    if manifest.get('test_apk'):
+        companion += f"- **{PurePosixPath(manifest['test_apk']).name}**：独立指针测试工具，无需下载完整包；完整包内位于 `测试软件/`。\n"
     if manifest.get('sgg_apk'):
-        companion = f"- **{PurePosixPath(manifest['sgg_apk']).name}**：独立 SGG 安装包，内置本次更新的扫描核心；完整包内位于 `ssg/`。\n"
+        companion += f"- **{PurePosixPath(manifest['sgg_apk']).name}**：独立 SGG 安装包，内置本次更新的扫描核心；完整包内位于 `ssg/`。\n"
     return f'''# FastScan Next {version}
 
 ## 下载
@@ -185,12 +187,14 @@ def package(root: Path, tag: str, output: Path) -> list[Path]:
             shutil.copyfile(source_file(root, entry['source']), stage / asset_name)
             if sha256(stage / asset_name) != entry['sha256']:
                 raise ReleaseError(f'Standalone asset mismatch: {asset_name}')
-        if manifest.get('sgg_apk'):
-            entry = next(e for e in manifest['files'] if e['archive_path'] == manifest['sgg_apk'])
-            asset_name = PurePosixPath(manifest['sgg_apk']).name
+        for key in ('test_apk', 'sgg_apk'):
+            if not manifest.get(key):
+                continue
+            entry = next(e for e in manifest['files'] if e['archive_path'] == manifest[key])
+            asset_name = PurePosixPath(manifest[key]).name
             shutil.copyfile(source_file(root, entry['source']), stage / asset_name)
             if sha256(stage / asset_name) != entry['sha256']:
-                raise ReleaseError('Standalone SGG APK mismatch')
+                raise ReleaseError(f'Standalone companion APK mismatch: {asset_name}')
         assets = sorted(stage.iterdir())
         (stage / 'SHA256SUMS').write_text(''.join(f'{sha256(p)}  {p.name}\n' for p in assets), encoding='utf-8')
         (stage / 'RELEASE_NOTES.md').write_text(release_notes(root, manifest), encoding='utf-8')
