@@ -1,34 +1,38 @@
 {
-  "version": "3.0.10",
-  "release_date": "2026-12-21",
-  "apk": "FastScan-V3.0.10.apk",
+  "version": "3.1.0",
+  "release_date": "2026-12-25",
+  "apk": "FastScan-V3.1.0.apk",
   "manual": "FastScan-Next-使用手册.md",
-  "notes": "releases/3.0.10.md",
+  "notes": "releases/3.1.0.md",
   "source_archive": {
-    "name": "FastScan-Next-V3.0.10.zip",
-    "sha256": "a599023d2de711d6182b21bef7f19512a9d1b221679564cc68028f6ca1cf7d94",
-    "description": "以现有 3.0.10 发布资源为来源，更新 SGG 0.1.8 与 KPM 5.0.211650；FastScan 本体版本保持不变。",
+    "name": "FastScan-Next-V3.1.0.zip",
+    "sha256": "0d114e6c7a9f8e2f1351c48d56b45bed2cc234b9b5517b48bc409fe36757f1d7",
+    "description": "以本地保留的3.0.10完整包为基线，重新构建FastScan3.1.0、SGG0.1.9与同批核心，驱动改为应用内在线获取。",
     "modified_files": [
       "FastScan-Next-使用手册.md",
       "更新日志.md",
-      "内核驱动/kpm/README.md",
-      "内核驱动/kpm/支持范围.png",
       "ssg/README.md",
       "注意事项.txt"
     ],
     "added_files": [
-      "ssg/Sea-GameGuardian-v0.1.8.apk",
-      "内核驱动/kpm/FastScan-5.0.211650.kpm"
+      "FastScan-V3.1.0.apk",
+      "ssg/Sea-GameGuardian-v0.1.9.apk"
     ],
     "removed_files": [
-      "ssg/Sea-GameGuardian-v0.1.7.apk",
-      "内核驱动/kpm/FastScan-5.0.081131.kpm"
+      "FastScan-V3.0.10.apk",
+      "ssg/Sea-GameGuardian-v0.1.8.apk",
+      "内核驱动/kpm/注意kpm不一定适配全机型",
+      "内核驱动/rt/RThook.zip",
+      "内核驱动/rt/librthookpro.so",
+      "内核驱动/kpm/FastScan-5.0.211650.kpm",
+      "内核驱动/kpm/libfscan_standard.so",
+      "内核驱动/kpm/libfscan_safe.so",
+      "内核驱动/kpm/libfscan_fast.so",
+      "内核驱动/kpm/README.md",
+      "内核驱动/kpm/支持范围.png"
     ]
   },
   "directories": [
-    "内核驱动/",
-    "内核驱动/kpm/",
-    "内核驱动/rt/",
     "动态基址模板/",
     "动态基址模板/cpp模板/",
     "动态基址模板/cpp模板/include/",
@@ -44,32 +48,14 @@
     {
       "source": "FastScan-Next-使用手册.md",
       "archive_path": "FastScan-Next-使用手册.md",
-      "size": 72588,
-      "sha256": "a2b51d605e26f9e4a1570b2d3412037317891c1ce9fa7cb23ba06932064253c4"
+      "size": 71547,
+      "sha256": "703dbe47f6aabae152354de9d26182ca66280f945a64a885528f6513be8ee226"
     },
     {
-      "source": "releases/3.0.10.md",
+      "source": "releases/3.1.0.md",
       "archive_path": "更新日志.md",
-      "size": 4853,
-      "sha256": "e3d5c6fd98380e0dbe330a4d1564e27b960109e864be7f43ba067f8bb7e4ae9d"
-    },
-    {
-      "source": "内核驱动/kpm/注意kpm不一定适配全机型",
-      "archive_path": "内核驱动/kpm/注意kpm不一定适配全机型",
-      "size": 72,
-      "sha256": "ba8bbf5cfefec1332294945eb2c3f0d35049e1ef08e78d215c61f30f43b1019f"
-    },
-    {
-      "source": "内核驱动/rt/RThook.zip",
-      "archive_path": "内核驱动/rt/RThook.zip",
-      "size": 5223864,
-      "sha256": "c50a2b883b4e861810b538f661be47e224dfdc5e4b689a07edf5e3367a786348"
-    },
-    {
-      "source": "内核驱动/rt/librthookpro.so",
-      "archive_path": "内核驱动/rt/librthookpro.so",
-      "size": 897160,
-      "sha256": "c0d4fc2757a93dd20344ee68630910e7ad0d7cea526683fba65abe2b6b86a53e"
+      "size": 2078,
+      "sha256": "8dfc631c9364e946801aa5d12a2a2b1a56b97f7d65443c4fd4508e96d36da68d"
     },
     {
       "source": "动态基址模板/cpp模板/README.md",
@@ -144,16 +130,16 @@
       "sha256": "d9ba65e948c31ca70d30aceaa8ba59e25646bd0dbced8feaae8ec0ad23016484"
     },
     {
-      "source": "扫描软件/FastScan-V3.0.10.apk",
-      "archive_path": "FastScan-V3.0.10.apk",
-      "size": 23696909,
-      "sha256": "216c29110f42a3057a1df1a779d34ae13ca16c959d3919226487787186c81f89"
+      "source": "扫描软件/FastScan-V3.1.0.apk",
+      "archive_path": "FastScan-V3.1.0.apk",
+      "size": 23867477,
+      "sha256": "8b2bb6eb7f0cebe8a2e1636e65ba2810d0832f42b4cd881e9a856d2263fd42ad"
     },
     {
       "source": "注意事项.txt",
       "archive_path": "注意事项.txt",
-      "size": 3413,
-      "sha256": "224d9b371bf4014c8142fe8569d3d4c760cf8898cef510c2ba1e79a99bc3112b"
+      "size": 3122,
+      "sha256": "ece1aefd4815769a7e5e3692322fbe7ec0904a1e4f1eee39851e051143aed310"
     },
     {
       "source": "测试软件/Pointer-Chain-Test-v2.0.apk",
@@ -168,55 +154,20 @@
       "sha256": "b6944e62518fe33c4854d448a3cc01165cfa523de0934fad4f5f68ce7e78124f"
     },
     {
-      "source": "ssg/Sea-GameGuardian-v0.1.8.apk",
-      "archive_path": "ssg/Sea-GameGuardian-v0.1.8.apk",
-      "size": 44948717,
-      "sha256": "e56e6f37a0d495ddfe04679e77f1efb303b489d5ff576f5de2765f4616a5705e"
+      "source": "ssg/Sea-GameGuardian-v0.1.9.apk",
+      "archive_path": "ssg/Sea-GameGuardian-v0.1.9.apk",
+      "size": 45706750,
+      "sha256": "018c3a2846ab544e64aa2ae8f75f50bfb83f6e954ca63b56d8a45e12ddc261cd"
     },
     {
       "source": "ssg/README.md",
       "archive_path": "ssg/README.md",
-      "size": 2186,
-      "sha256": "9e678470d596c263c9cc706c6f51b8cc359d8584df6559a35089667566610b1a"
-    },
-    {
-      "source": "内核驱动/kpm/FastScan-5.0.211650.kpm",
-      "archive_path": "内核驱动/kpm/FastScan-5.0.211650.kpm",
-      "size": 403872,
-      "sha256": "537b426fa1f4cf4ea1ea8620eee652a58a7caa8d9d39cb3ff06c30e36e31a7a9"
-    },
-    {
-      "source": "内核驱动/kpm/libfscan_standard.so",
-      "archive_path": "内核驱动/kpm/libfscan_standard.so",
-      "size": 77528,
-      "sha256": "575416aa2165f9ceb42092e0853d87df95108c997ef3d85948d3742e615568c7"
-    },
-    {
-      "source": "内核驱动/kpm/libfscan_safe.so",
-      "archive_path": "内核驱动/kpm/libfscan_safe.so",
-      "size": 77512,
-      "sha256": "fe433628f5eda08e72cc518c8c020d3eecf8ab362d8cd827c13c0c2218123da0"
-    },
-    {
-      "source": "内核驱动/kpm/libfscan_fast.so",
-      "archive_path": "内核驱动/kpm/libfscan_fast.so",
-      "size": 77512,
-      "sha256": "73f4755fdd706c2763380514f6b7d7973b23b76205f170d2bb5bb68417374672"
-    },
-    {
-      "source": "内核驱动/kpm/README.md",
-      "archive_path": "内核驱动/kpm/README.md",
-      "size": 1400,
-      "sha256": "5599155cd63bc90435691bc6b742333a63ad047c6af9f6a73aa2866fd2a94cfa"
-    },
-    {
-      "source": "内核驱动/kpm/支持范围.png",
-      "archive_path": "内核驱动/kpm/支持范围.png",
-      "size": 716572,
-      "sha256": "cb59dd979b85afa9e4b39178e199fcb0cee726300c9be12f55fed3555d10df10"
+      "size": 2592,
+      "sha256": "d5f5697f2d7fff510739890107f0ae6752101cf20ba7ee92f3189fa0065b9529"
     }
   ],
   "manual_asset": "FastScan-Next-Manual.md",
   "test_apk": "测试软件/Pointer-Chain-Test-v2.0.apk",
-  "sgg_apk": "ssg/Sea-GameGuardian-v0.1.8.apk"
+  "sgg_apk": "ssg/Sea-GameGuardian-v0.1.9.apk",
+  "driver_delivery": "online"
 }

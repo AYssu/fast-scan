@@ -102,3 +102,18 @@ FastScan 历史 release 使用 `/home/sking/.config/.android/debug.keystore`，�
 按用户要求更新现有 3.0.10 Release，FastScan 3.0.10 / 3000012 保持；SGG 通过 `bash scripts/build.sh` 重建为 0.1.8 / 5349，沿用原签名。扫描核心未修改，包内两架构核心与 FastScan APK 逐字节核对。当前 SGG 顶部提示及 FS 图标边缘修复一并纳入。
 
 KPM 使用已验证的 `released/FastScan-5.0.211650.kpm` 正式产物，更新支持图；未发布 Debug KPM 或内部验证资料。公开 ABI 保持，保留现有三种读写 SO。当前目录移除旧 SGG APK 与旧 KPM，Git 历史保留。发布前备份线上附件/元数据并核对摘要，更新完整包、SGG 独立 APK、手册与校验清单；保留 FastScan 和测试工具独立 APK，验证远端下载一致后恢复正式状态，不改写历史标签。
+
+## 3.1.0 打包与版本规则
+
+2026-12-23 用户要求 FastScan 升级至3.1.0 / 3000013，SGG升级至0.1.9 / 5350。修订位0～9，超过9向次版本进位；次版本超过9再向主版本进位，Android versionCode独立递增。历史3.0.10记录和标签保持不变。SGG原GG引擎102.0不变。
+
+FastScan必须使用历史ANDROID_USER_HOME签名环境构建，SGG继续原scripts/build.sh。core-fs默认更新检查版本同步为3.1.0，并从./package all --amice生成的同批三件套同步到两款应用。发布前核对APK签名、版本和内置核心完全一致。
+
+当前分发不再包含内核驱动/目录及离线KPM、RT ZIP和SO，在线插件源与成品不删除。current.json使用driver_delivery=online，打包器拒绝重新携带离线驱动；README/手册从应用内插件入口说明获取方式。当前任务仅构建准备，发布须以实际GitHub操作为准。
+
+
+## 2026-12-25 发布 3.1.0
+
+用户已审核当前更新清单并授权正式发布 FastScan 3.1.0，配套 SGG 0.1.9、Pointer Chain Test 2.0。使用已验证的新 APK，包含最新输出显示 `./data/${包名}/a1.out`，不重新命名旧包冒充新构建；FastScan 和 SGG 保持历史证书，扫描核心使用此前统一 package 流程生成并验证的同批产物。
+
+本次将当前分发文件提交 main，并创建新的 v3.1.0 标签，由现有 Actions 完成打包与正式发布；不移动历史标签，不覆盖历史基础 Release。清单日期更新为实际发布日，全部输入重新核对 SHA-256，发布后核对远端附件、Latest 标记及正式状态。对外说明仅列功能、体验和修复。

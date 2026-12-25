@@ -46,6 +46,36 @@ class PackageReleaseTests(unittest.TestCase):
         (self.root / 'releases/3.0.2.md').write_text('# FastScan 3.0.2 更新日志\n', encoding='utf-8')
         self.save()
 
+    def test_new_versions_roll_minor_and_patch_at_nine(self):
+        for invalid in ('3.0.10', '3.10.0', '3.0.10_1'):
+            with self.subTest(version=invalid):
+                self.manifest['version'] = invalid
+                self.save()
+                with self.assertRaisesRegex(release.ReleaseError, 'roll over'):
+                    release.validate(self.root, 'v' + invalid)
+        self.manifest['version'] = '3.1.0'
+        self.save()
+        # The version passes; next validation detects the deliberately old APK name.
+        with self.assertRaisesRegex(release.ReleaseError, 'APK filename'):
+            release.validate(self.root, 'v3.1.0')
+
+    def test_online_plugin_release_rejects_offline_drivers(self):
+        self.manifest['driver_delivery'] = 'online'
+        self.rejected('must not bundle offline drivers')
+        for item in self.manifest['files']:
+            if item['source'].endswith('.so'):
+                item['source'] = item['archive_path'] = 'driver.so'
+                (self.root / 'driver.so').write_bytes(b'fixture library')
+        self.rejected('must not bundle offline drivers')
+        self.manifest['files'] = [item for item in self.manifest['files'] if not item['source'].endswith('.so')]
+        self.rejected('must not bundle offline driver directories')
+        self.manifest['directories'] = []
+        self.save()
+        release.package(self.root, 'v3.0.2', self.output)
+        with zipfile.ZipFile(self.output / 'FastScan-Next-V3.0.2.zip') as archive:
+            self.assertFalse(any('内核驱动' in n or n.endswith(('.so', '.kpm')) for n in archive.namelist()))
+        self.assertIn('插件在线获取', (self.output / 'RELEASE_NOTES.md').read_text())
+
     def test_stable_patch_suffix_packages_exact_version(self):
         self.manifest = json.loads(json.dumps(self.manifest).replace('3.0.2', '3.0.2_1'))
         for old in list(self.root.rglob('*')):

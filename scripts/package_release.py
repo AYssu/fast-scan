@@ -50,8 +50,8 @@ def sha256(path: Path) -> str:
 def validate(root: Path, tag: str) -> dict:
     manifest = json.loads(source_file(root, 'releases/current.json').read_text(encoding='utf-8'))
     version = manifest['version']
-    if not isinstance(version, str) or not re.fullmatch(r'\d+\.\d+\.\d+(?:_[1-9]\d*)?', version):
-        raise ReleaseError('Only stable x.y.z or x.y.z_N patch versions are supported')
+    if not isinstance(version, str) or not re.fullmatch(r'\d+\.[0-9]\.[0-9](?:_[1-9]\d*)?', version):
+        raise ReleaseError('Stable x.y.z requires minor/patch digits 0-9; roll over at 9 (optional _N delivery suffix)')
     if tag != f'v{version}':
         raise ReleaseError(f'Tag {tag!r} must equal v{version}')
     try:
@@ -76,6 +76,10 @@ def validate(root: Path, tag: str) -> dict:
     sources, names = set(), set()
     for entry in files:
         name = str(safe_relative(entry['archive_path']))
+        if manifest.get('driver_delivery') == 'online' and any(
+                '内核驱动' in safe_relative(value).parts or PurePosixPath(value).suffix.lower() in ('.kpm', '.so')
+                for value in (entry['source'], entry['archive_path'])):
+            raise ReleaseError('Online-plugin releases must not bundle offline drivers')
         if name.casefold() in names or entry['source'] in sources:
             raise ReleaseError(f'Duplicate release entry: {name}')
         names.add(name.casefold())
@@ -102,6 +106,8 @@ def validate(root: Path, tag: str) -> dict:
         if not isinstance(name, str) or not name.endswith('/'):
             raise ReleaseError(f'Invalid directory entry: {name!r}')
         normal = str(safe_relative(name[:-1])).casefold()
+        if manifest.get('driver_delivery') == 'online' and '内核驱动' in safe_relative(name[:-1]).parts:
+            raise ReleaseError('Online-plugin releases must not bundle offline driver directories')
         if normal in directories or normal in names:
             raise ReleaseError(f'Duplicate archive path: {name}')
         directories.add(normal)
@@ -124,11 +130,12 @@ def release_notes(root: Path, manifest: dict) -> str:
         companion += f"- **{PurePosixPath(manifest['test_apk']).name}**：独立指针测试工具，无需下载完整包；完整包内位于 `测试软件/`。\n"
     if manifest.get('sgg_apk'):
         companion += f"- **{PurePosixPath(manifest['sgg_apk']).name}**：独立 SGG 安装包，内置本次更新的扫描核心；完整包内位于 `ssg/`。\n"
+    driver_download = '驱动及配套读取库从应用内插件在线获取，完整包不附带离线驱动。' if manifest.get('driver_delivery') == 'online' else '配套内核驱动不保证全机型适配。'
     return f'''# FastScan Next {version}
 
 ## 下载
 
-- **FastScan-Next-V{version}.zip**：完整包，包含 FastScan、指针测试工具、离线手册、配套驱动、动态基址模板及 V3 使用注意事项。
+- **FastScan-Next-V{version}.zip**：完整包，包含 FastScan、指针测试工具、离线手册、动态基址模板及 V3 使用注意事项。
 - **{manifest['apk']}**：单独的 Android 安装包。
 {companion}- **{manifest['manual_asset']}**：离线使用手册，包含 MCP 连接与权限说明。
 - **SHA256SUMS**：上述下载文件的 SHA-256 校验值。
@@ -138,7 +145,7 @@ def release_notes(root: Path, manifest: dict) -> str:
 ## 使用提醒
 
 安装 APK 后配置账号、权限、目标进程及读取器。MCP 已内置在应用中，无需额外安装服务程序。
-配套内核驱动不保证全机型适配，跨进程访问需要相应权限。只在你有权操作的设备和应用上使用。
+{driver_download} 跨进程访问需要相应权限。只在你有权操作的设备和应用上使用。
 完整包附带 libfs C++ 模板、Android 两架构静态库与头文件，以及 Lua 示例。libfs 提供模块和读写，不解析 OUT/NORM；Lua 示例需按实际链路核对。
 安装与使用提醒已更新为 V3 正式版说明，详细流程见同包使用手册。
 

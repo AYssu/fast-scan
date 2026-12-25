@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '已存在的正式版标签，例如 v3.0.10（必须与清单版本一致）'
+        description: '已存在的正式版标签，例如 v3.1.0（必须与清单版本一致）'
         required: true
         type: string
 
@@ -42,7 +42,7 @@ jobs:
           cd build/release
           sha256sum -c SHA256SUMS
 
-      - name: Retain verified distribution including Pointer Chain Test, SGG and KPM
+      - name: Retain verified distribution including Pointer Chain Test and SGG (drivers online)
         uses: actions/upload-artifact@v4
         with:
           name: fastscan-release-${{ github.sha }}
