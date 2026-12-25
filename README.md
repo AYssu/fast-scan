@@ -50,7 +50,7 @@ SGG 升级至 **0.1.9**，包含新的主页、插件管理、Lua 文档及设�
 | --- | --- | --- |
 | **FastScan-Next-V3.1.0.zip** | 首次使用，或需要配套工具 | FastScan、SGG、Pointer Chain Test、离线手册、libfs C++ 与 Lua 模板。 |
 | **FastScan-V3.1.0.apk** | 只需要安装或升级应用 | Android 安装包，支持 ARM64 与 x86_64。 |
-| **Sea-GameGuardian-v0.1.9.apk** | 使用 SGG 内存工具与内置基址工具 | SGG 独立安装包，包名 `com.sea.tools`；完整包内位于 `ssg/`。 |
+| **Sea-GameGuardian-v0.1.9.apk** | 使用 SGG 内存工具与内置基址工具 | SGG 独立安装包，包名 `com.sea.tools`；完整包内位于 `一体化内核GG/`。 |
 | **Pointer-Chain-Test-v2.0.apk** | 验证扫描、读取及子进程选择 | 独立测试工具；完整包内位于 `测试软件/`。 |
 | **FastScan-Next-Manual.md** | 希望离线查阅操作 | 使用流程、参数说明、MCP 连接与常见问题。 |
 | **SHA256SUMS** | 需要核对下载完整性 | 对应发布附件的 SHA-256 校验值。 |
@@ -63,9 +63,9 @@ GitHub 自动生成的 **Source code** 压缩包是本仓库快照。日常安�
 
 ## SGG · Sea GameGuardian 0.1.9
 
-[ssg 目录](ssg/)提供 SGG 安装包。SGG 可进行数值搜索、保存、内存查看与调试，并内置 FS 基址扫描、对比、过滤和格式转换工具；账号在 SGG 内单独配置。
+[一体化内核GG 目录](一体化内核GG/)提供 SGG 安装包。SGG 可进行数值搜索、保存、内存查看与调试，并内置 FS 基址扫描、对比、过滤和格式转换工具；账号在 SGG 内单独配置。
 
-SGG 提供指针链条跳转、全局缺页检测、插件管理和可运行的 Lua 文档示例。内置 ARM64 与 x86_64 扫描核心和 FastScan 使用同一批产物。原 GG 引擎保持 102.0；两个应用可同时安装。具体使用方法见 [SGG 说明](ssg/README.md)。
+SGG 提供指针链条跳转、全局缺页检测、插件管理和可运行的 Lua 文档示例。内置 ARM64 与 x86_64 扫描核心和 FastScan 使用同一批产物。原 GG 引擎保持 102.0；两个应用可同时安装。具体使用方法见 [SGG 说明](一体化内核GG/README.md)。
 
 ## 读写插件
 
@@ -211,7 +211,7 @@ adb -s DEVICE_SERIAL forward tcp:47653 tcp:37653
 fast-scan/
 ├── 扫描软件/                  FastScan 3.1.0
 ├── 测试软件/                  Pointer Chain Test 2.0
-├── ssg/                       Sea GameGuardian 0.1.9
+├── 一体化内核GG/                       Sea GameGuardian 0.1.9
 ├── 动态基址模板/
 │   ├── cpp模板/               libfs.a、头文件与 C++ 示例
 │   └── lua模板/               Lua 链路示例

@@ -48,7 +48,7 @@ FastScan 升级为 3.1.0（3000013），配套 SGG 升级为 0.1.9（5350）。�
 
 SGG 设置新增“缺页检测”，修改后重启应用，数值搜索与 FS 扫描共用配置，默认关闭。开启后只读取驻留页；某页当前未驻留时可能跳过该页，需完整读取时保持关闭。
 
-SGG 的 MCP 入口为“设置 → MCP 服务”，默认端口 18765；SGG 与内置 FS 工具共用一个服务和连接配置，不需要分别添加。启用 FS 工具仍需在账号管理中保存并验证有效账号。完整步骤见同包 `ssg/README.md`。
+SGG 的 MCP 入口为“设置 → MCP 服务”，默认端口 18765；SGG 与内置 FS 工具共用一个服务和连接配置，不需要分别添加。启用 FS 工具仍需在账号管理中保存并验证有效账号。完整步骤见同包 `一体化内核GG/README.md`。
 
 
 ## 3.0.9_1 修复说明
@@ -240,7 +240,7 @@ scan 路径与数据目录下方共用一个「恢复默认路径」按钮，一
 
 ## 配套 SGG 0.1.9
 
-完整包 `ssg/Sea-GameGuardian-v0.1.9.apk` 为 Sea GameGuardian，包名 `com.sea.tools`。GitHub Release 同时提供该 APK 独立下载，和 FastScan 可以并存安装。SGG 软件版本为 0.1.9，底部原 GG 引擎版本仍为 102.0。
+完整包 `一体化内核GG/Sea-GameGuardian-v0.1.9.apk` 为 Sea GameGuardian，包名 `com.sea.tools`。GitHub Release 同时提供该 APK 独立下载，和 FastScan 可以并存安装。SGG 软件版本为 0.1.9，底部原 GG 引擎版本仍为 102.0。
 
 SGG 提供数值搜索、保存列表、内存查看及调试；其内置 FS 工具支持基址扫描、对比、过滤与格式转换。本次内置的两架构 scan、assets.dat、app-tool 与 FastScan 3.1.0 同批更新。SGG 账号需在自己的账号管理中配置，FS 工具仍受对应授权与读取权限限制；更换内核读写方式时，从插件设置选择兼容的读取方式并应用。
 

@@ -11,12 +11,12 @@
     "modified_files": [
       "FastScan-Next-使用手册.md",
       "更新日志.md",
-      "ssg/README.md",
+      "一体化内核GG/README.md",
       "注意事项.txt"
     ],
     "added_files": [
       "FastScan-V3.1.0.apk",
-      "ssg/Sea-GameGuardian-v0.1.9.apk"
+      "一体化内核GG/Sea-GameGuardian-v0.1.9.apk"
     ],
     "removed_files": [
       "FastScan-V3.0.10.apk",
@@ -42,20 +42,20 @@
     "动态基址模板/cpp模板/lib/x86_64/",
     "动态基址模板/lua模板/",
     "测试软件/",
-    "ssg/"
+    "一体化内核GG/"
   ],
   "files": [
     {
       "source": "FastScan-Next-使用手册.md",
       "archive_path": "FastScan-Next-使用手册.md",
-      "size": 71547,
-      "sha256": "703dbe47f6aabae152354de9d26182ca66280f945a64a885528f6513be8ee226"
+      "size": 71575,
+      "sha256": "27dab33f3400877d4c21b841cb02f6a1efaa1fdc86613fb2b7c2046169cf1e69"
     },
     {
       "source": "releases/3.1.0.md",
       "archive_path": "更新日志.md",
-      "size": 2078,
-      "sha256": "8dfc631c9364e946801aa5d12a2a2b1a56b97f7d65443c4fd4508e96d36da68d"
+      "size": 2185,
+      "sha256": "e99f71096ea53345acae419bb83f51d97fa744e9f2eae0582de043a1c7facb91"
     },
     {
       "source": "动态基址模板/cpp模板/README.md",
@@ -138,8 +138,8 @@
     {
       "source": "注意事项.txt",
       "archive_path": "注意事项.txt",
-      "size": 3122,
-      "sha256": "ece1aefd4815769a7e5e3692322fbe7ec0904a1e4f1eee39851e051143aed310"
+      "size": 3136,
+      "sha256": "c92e305fcd33374b586edad6e124f54b0e824d5ac4718debfca9f12d5a525d1a"
     },
     {
       "source": "测试软件/Pointer-Chain-Test-v2.0.apk",
@@ -154,20 +154,20 @@
       "sha256": "b6944e62518fe33c4854d448a3cc01165cfa523de0934fad4f5f68ce7e78124f"
     },
     {
-      "source": "ssg/Sea-GameGuardian-v0.1.9.apk",
-      "archive_path": "ssg/Sea-GameGuardian-v0.1.9.apk",
+      "source": "一体化内核GG/Sea-GameGuardian-v0.1.9.apk",
+      "archive_path": "一体化内核GG/Sea-GameGuardian-v0.1.9.apk",
       "size": 45706750,
       "sha256": "018c3a2846ab544e64aa2ae8f75f50bfb83f6e954ca63b56d8a45e12ddc261cd"
     },
     {
-      "source": "ssg/README.md",
-      "archive_path": "ssg/README.md",
-      "size": 2592,
-      "sha256": "d5f5697f2d7fff510739890107f0ae6752101cf20ba7ee92f3189fa0065b9529"
+      "source": "一体化内核GG/README.md",
+      "archive_path": "一体化内核GG/README.md",
+      "size": 2606,
+      "sha256": "4c678da040e97208fcd4397a9ee40a920fe815b12962f1f78200837a61c03c01"
     }
   ],
   "manual_asset": "FastScan-Next-Manual.md",
   "test_apk": "测试软件/Pointer-Chain-Test-v2.0.apk",
-  "sgg_apk": "ssg/Sea-GameGuardian-v0.1.9.apk",
+  "sgg_apk": "一体化内核GG/Sea-GameGuardian-v0.1.9.apk",
   "driver_delivery": "online"
 }

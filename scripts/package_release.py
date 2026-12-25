@@ -94,8 +94,8 @@ def validate(root: Path, tag: str) -> dict:
         expected_apks.add(str(safe_relative(manifest['test_apk'])).casefold())
     if manifest.get('sgg_apk'):
         sgg_apk = safe_relative(manifest['sgg_apk'])
-        if sgg_apk.parent != PurePosixPath('ssg') or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*\.apk', sgg_apk.name):
-            raise ReleaseError('SGG APK must be an APK directly inside ssg/')
+        if sgg_apk.parent not in (PurePosixPath('一体化内核GG'), PurePosixPath('ssg')) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*\.apk', sgg_apk.name):
+            raise ReleaseError('SGG APK must be an APK directly inside 一体化内核GG/ (legacy ssg/ supported)')
         expected_apks.add(str(sgg_apk).casefold())
     if {name for name in names if name.endswith('.apk')} != expected_apks:
         raise ReleaseError('Exactly the current APK and declared companion APKs must be included')
@@ -129,7 +129,8 @@ def release_notes(root: Path, manifest: dict) -> str:
     if manifest.get('test_apk'):
         companion += f"- **{PurePosixPath(manifest['test_apk']).name}**：独立指针测试工具，无需下载完整包；完整包内位于 `测试软件/`。\n"
     if manifest.get('sgg_apk'):
-        companion += f"- **{PurePosixPath(manifest['sgg_apk']).name}**：独立 SGG 安装包，内置本次更新的扫描核心；完整包内位于 `ssg/`。\n"
+        sgg_path = PurePosixPath(manifest['sgg_apk'])
+        companion += f"- **{sgg_path.name}**：独立 SGG 安装包，内置本次更新的扫描核心；完整包内位于 `{sgg_path.parent}/`。\n"
     driver_download = '驱动及配套读取库从应用内插件在线获取，完整包不附带离线驱动。' if manifest.get('driver_delivery') == 'online' else '配套内核驱动不保证全机型适配。'
     return f'''# FastScan Next {version}
 

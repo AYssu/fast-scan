@@ -123,7 +123,7 @@ class PackageReleaseTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
         self.manifest['sgg_apk'] = name
-        self.manifest['directories'].append('ssg/')
+        self.manifest['directories'].append(Path(name).parent.as_posix() + '/')
         self.manifest['files'].append({'source': name, 'archive_path': name,
             'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
         return name, data
@@ -146,6 +146,18 @@ class PackageReleaseTests(unittest.TestCase):
         self.assertEqual((self.output / Path(test_name).name).read_bytes(), b'pointer test')
         self.assertIn('  ' + Path(name).name + '\n', (self.output / 'SHA256SUMS').read_text())
         self.assertIn(Path(name).name, (self.output / 'RELEASE_NOTES.md').read_text())
+
+    def test_named_sgg_directory_is_used_in_zip_and_download_notes(self):
+        name, data = self.add_sgg('一体化内核GG/Sea-GameGuardian-v0.1.9.apk')
+        self.save()
+        release.package(self.root, 'v3.0.2', self.output)
+        with zipfile.ZipFile(self.output / 'FastScan-Next-V3.0.2.zip') as archive:
+            self.assertEqual(archive.read(name), data)
+            self.assertFalse(any(p.startswith('ssg/') for p in archive.namelist()))
+        notes = (self.output / 'RELEASE_NOTES.md').read_text()
+        self.assertIn('`一体化内核GG/`', notes)
+        self.assertNotIn('`ssg/`', notes)
+        self.assertEqual((self.output / Path(name).name).read_bytes(), data)
 
     def test_sgg_must_be_declared_and_match_manifest_hash(self):
         name, _ = self.add_sgg()
@@ -425,7 +437,7 @@ class PackageReleaseTests(unittest.TestCase):
         current = release.validate(ROOT, 'v' + json.loads((ROOT / 'releases/current.json').read_text())['version'])
         if not current.get('sgg_apk'):
             self.skipTest('Historical distribution without SGG')
-        self.assertEqual({p.name for p in (ROOT / 'ssg').glob('*.apk')}, {Path(current['sgg_apk']).name})
+        self.assertEqual({p.name for p in (ROOT / Path(current['sgg_apk']).parent).glob('*.apk')}, {Path(current['sgg_apk']).name})
         main = next(e for e in current['files'] if e['archive_path'] == current['apk'])
         sgg = next(e for e in current['files'] if e['archive_path'] == current['sgg_apk'])
         with zipfile.ZipFile(ROOT / main['source']) as fastscan, zipfile.ZipFile(ROOT / sgg['source']) as companion:
