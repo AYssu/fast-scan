@@ -6,31 +6,16 @@
   "notes": "releases/3.1.0.md",
   "source_archive": {
     "name": "FastScan-Next-V3.1.0.zip",
-    "sha256": "0d114e6c7a9f8e2f1351c48d56b45bed2cc234b9b5517b48bc409fe36757f1d7",
-    "description": "以本地保留的3.0.10完整包为基线，重新构建FastScan3.1.0、SGG0.1.9与同批核心，驱动改为应用内在线获取。",
+    "sha256": "7160564d40935fe659f613af0b20333c3a4095e3e5ab414bdc08b7f868a5f557",
+    "description": "以2026-12-25已发布的3.1.0完整包为基线，仅更新FastScan主题修复APK、使用手册、更新日志和注意事项；其他配套文件保持原字节。",
     "modified_files": [
       "FastScan-Next-使用手册.md",
       "更新日志.md",
-      "一体化内核GG/README.md",
+      "FastScan-V3.1.0.apk",
       "注意事项.txt"
     ],
-    "added_files": [
-      "FastScan-V3.1.0.apk",
-      "一体化内核GG/Sea-GameGuardian-v0.1.9.apk"
-    ],
-    "removed_files": [
-      "FastScan-V3.0.10.apk",
-      "ssg/Sea-GameGuardian-v0.1.8.apk",
-      "内核驱动/kpm/注意kpm不一定适配全机型",
-      "内核驱动/rt/RThook.zip",
-      "内核驱动/rt/librthookpro.so",
-      "内核驱动/kpm/FastScan-5.0.211650.kpm",
-      "内核驱动/kpm/libfscan_standard.so",
-      "内核驱动/kpm/libfscan_safe.so",
-      "内核驱动/kpm/libfscan_fast.so",
-      "内核驱动/kpm/README.md",
-      "内核驱动/kpm/支持范围.png"
-    ]
+    "added_files": [],
+    "removed_files": []
   },
   "directories": [
     "动态基址模板/",
@@ -48,14 +33,14 @@
     {
       "source": "FastScan-Next-使用手册.md",
       "archive_path": "FastScan-Next-使用手册.md",
-      "size": 71575,
-      "sha256": "27dab33f3400877d4c21b841cb02f6a1efaa1fdc86613fb2b7c2046169cf1e69"
+      "size": 72395,
+      "sha256": "06be1d7ebb8c05cb2e4b34b603380af969f4ee24f23f177c46e6b9b623836f1c"
     },
     {
       "source": "releases/3.1.0.md",
       "archive_path": "更新日志.md",
-      "size": 2185,
-      "sha256": "e99f71096ea53345acae419bb83f51d97fa744e9f2eae0582de043a1c7facb91"
+      "size": 2814,
+      "sha256": "c4c1cdc3328d26a60846f61ee50b50415cc19feb08d8ff127855253473d27951"
     },
     {
       "source": "动态基址模板/cpp模板/README.md",
@@ -133,13 +118,13 @@
       "source": "扫描软件/FastScan-V3.1.0.apk",
       "archive_path": "FastScan-V3.1.0.apk",
       "size": 23867477,
-      "sha256": "8b2bb6eb7f0cebe8a2e1636e65ba2810d0832f42b4cd881e9a856d2263fd42ad"
+      "sha256": "7f0ab744bc444b00cca16c5b7093090e4a1c051f087c025c54cfaeda604994cc"
     },
     {
       "source": "注意事项.txt",
       "archive_path": "注意事项.txt",
-      "size": 3136,
-      "sha256": "c92e305fcd33374b586edad6e124f54b0e824d5ac4718debfca9f12d5a525d1a"
+      "size": 3411,
+      "sha256": "ad6d7291e9e78eb4790fa8fc489cfee838e97688bcc23cdbf5f13d7e1e20646a"
     },
     {
       "source": "测试软件/Pointer-Chain-Test-v2.0.apk",
