@@ -130,3 +130,9 @@ FastScan必须使用历史ANDROID_USER_HOME签名环境构建，SGG继续原scri
 用户确认本轮修复并要求只更新 fast-scan。本次将已重新构建、沿用历史证书的 FastScan 3.1.0 / 3000013 APK 更新到当前分发目录，并同步完整 ZIP、手册、README、更新日志与校验清单。SGG 0.1.9、Pointer Chain Test 2.0、扫描核心和模板字节不变，不更新其他仓库、在线插件源、服务端配置或 QQ 群文件／通知。
 
 更新现有 v3.1.0 Release，先备份并校验线上附件及元数据，使用现有 scripts/package_release.py 重新生成完整包。只推送 main 的分发提交，不创建新版本、不移动历史标签；CI 的常规校验和幂等发布保护保持原样。远端附件全部核对后确认正式 Latest 状态。
+
+## 2026-12-26 配套 SGG 0.2.0
+
+用户已审核 SGG 0.2.0 并确认同步到 fast-scan。使用测试群及两个正式群已交付的同一份 0.2.0 / 5351 APK，沿用原签名；新增指令引擎选择、X86/X64 与 PC 显示以及本轮弹窗、短列表修复。当前分发目录替换旧 SGG APK，更新 README、手册、日志、注意事项和清单。
+
+使用现有 scripts/package_release.py 生成完整 ZIP、独立 SGG APK、手册及校验清单。FastScan APK、Pointer Chain Test、扫描核心及模板逐字节保留；核对两款 APK 的同批核心一致性。备份原 v3.1.0 附件与元数据后更新现有 Release，只推送 main 的分发提交，不创建 FastScan 新版本、不移动历史标签、不修改常规 Actions 的幂等保护。先上传并核对新 SGG APK，再移除当前 Release 的旧 SGG 独立附件；历史基础 Release 和 Git 记录保留。对所有线上附件核对 SHA-256 后确认正式 Latest 状态。
